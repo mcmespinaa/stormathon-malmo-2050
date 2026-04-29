@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Malmo 2050 — A Vision You Can Walk Through</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,200..900,0..100,0..1;1,9..144,200..900,0..100,0..1&family=JetBrains+Mono:wght@300;400;500;700&family=Inter+Tight:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f0e9dc;
+    --paper-warm: #ebe2d0;
+    --ink: #161412;
+    --ink-soft: #2a2622;
+    --tomato: #d63b2c;
+    --tomato-deep: #a82a1f;
+    --moss: #2f4a2c;
+    --moss-light: #5d7a4a;
+    --gold: #c89456;
+    --gold-bright: #e8b04f;
+    --sky: #6b8ca3;
+    --whisper: rgba(22, 20, 18, 0.55);
+    --ghost: rgba(22, 20, 18, 0.18);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--paper);
+    font-family: 'Inter Tight', sans-serif;
+    color: var(--ink);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.4;
+    mix-blend-mode: multiply;
+    z-index: 999;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.08 0 0 0 0 0.06 0 0 0 0.7 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  }
+  .hud {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(240, 233, 220, 0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--ink);
+    padding: 14px 32px;
+    display: flex; justify-content: space-between; align-items: center;
+    transform: translateY(-100%);
+    transition: transform 0.4s ease;
+  }
+  .hud.visible { transform: translateY(0); }
+  .hud-mark { font-family: 'Fraunces', serif; font-style: italic; font-weight: 600; font-size: 16px; letter-spacing: -0.02em; }
+  .hud-progress { display: flex; align-items: center; gap: 16px; flex-grow: 1; margin: 0 32px; }
+  .hud-track { flex-grow: 1; height: 2px; background: var(--ghost); position: relative; overflow: hidden; }
+  .hud-fill { position: absolute; inset: 0; background: var(--tomato); transform-origin: left; transform: scaleX(0); transition: transform 0.2s linear; }
+  .hud-chapter { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--ink); min-width: 240px; text-align: right; display: flex; justify-content: flex-end; align-items: baseline; gap: 6px; }
+  .hud-chapter-title { color: var(--tomato); font-weight: 700; }
+
+  .chapter { min-height: 100vh; padding: 80px 60px; position: relative; display: flex; flex-direction: column; justify-content: center; }
+  .chapter-num { position: absolute; top: 60px; left: 60px; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.3em; color: var(--whisper); text-transform: uppercase; display: flex; align-items: center; gap: 14px; }
+  .chapter-num::after { content: ''; width: 50px; height: 1px; background: var(--whisper); }
+  .chapter-num strong { color: var(--tomato); font-weight: 700; }
+
+  /* COVER */
+  #cover {
+    background: radial-gradient(ellipse 80% 60% at 100% 0%, rgba(214, 59, 44, 0.12), transparent 50%), radial-gradient(ellipse 60% 50% at 0% 100%, rgba(47, 74, 44, 0.15), transparent 50%), var(--paper);
+    align-items: center; text-align: center; padding: 100px 40px;
+  }
+  .cover-meta { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.3em; color: var(--tomato); text-transform: uppercase; margin-bottom: 24px; opacity: 0; animation: fadeUp 1s 0.3s ease forwards; }
+  .cover-title { font-family: 'Fraunces', serif; font-weight: 200; font-size: 180px; line-height: 0.85; letter-spacing: -0.05em; color: var(--ink); margin-bottom: 30px; font-variation-settings: "opsz" 144, "SOFT" 30, "WONK" 1; opacity: 0; animation: fadeUp 1s 0.5s ease forwards; }
+  .cover-title .em { font-style: italic; font-weight: 300; color: var(--tomato); font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1; }
+  .cover-deck { font-family: 'Fraunces', serif; font-style: italic; font-weight: 300; font-size: 28px; line-height: 1.4; color: var(--ink-soft); max-width: 720px; margin: 0 auto 48px; opacity: 0; animation: fadeUp 1s 0.7s ease forwards; }
+  .scroll-cue { margin-top: 40px; display: flex; flex-direction: column; align-items: center; gap: 14px; opacity: 0; animation: fadeUp 1s 1.2s ease forwards; }
+  .scroll-cue-text { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.3em; color: var(--whisper); text-transform: uppercase; }
+  .scroll-cue-arrow { width: 1px; height: 60px; background: linear-gradient(180deg, var(--whisper), transparent); position: relative; animation: scrollPulse 2s infinite; }
+  .scroll-cue-arrow::after { content: ''; position: absolute; bottom: 0; left: -3px; width: 7px; height: 7px; border-right: 1px solid var(--whisper); border-bottom: 1px solid var(--whisper); transform: rotate(45deg); }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes scrollPulse { 0%, 100% { opacity: 0.6; } 50% { opacity: 0.2; } }
+  .seed { position: absolute; border-radius: 50%; background: var(--ink); opacity: 0; animation: seedDrop 1.5s ease forwards; }
+  @keyframes seedDrop { 0% { transform: translateY(-100px) rotate(0deg); opacity: 0; } 50% { opacity: 0.6; } 100% { transform: translateY(0) rotate(360deg); opacity: 0.4; } }
+
+  /* WARNING */
+  #warning { background: linear-gradient(180deg, #2a1814 0%, #3d2419 100%); color: var(--paper); min-height: 110vh; }
+  #warning .chapter-num { color: rgba(240, 233, 220, 0.5); }
+  #warning .chapter-num::after { background: rgba(240, 233, 220, 0.3); }
+  #warning .chapter-num strong { color: var(--gold-bright); }
+  .warning-content { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; max-width: 1400px; margin: 0 auto; }
+  .warning-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.3em; color: var(--tomato); text-transform: uppercase; margin-bottom: 24px; display: flex; align-items: center; gap: 12px; }
+  .warning-eyebrow::before { content: ''; width: 30px; height: 1px; background: var(--tomato); }
+  .warning-headline { font-family: 'Fraunces', serif; font-weight: 200; font-size: 96px; line-height: 0.92; letter-spacing: -0.045em; color: var(--paper); margin-bottom: 32px; }
+  .warning-headline .em { font-style: italic; color: var(--tomato); font-weight: 300; }
+  .warning-stats { display: flex; flex-direction: column; gap: 16px; }
+  .warning-stat { padding: 16px 0; border-bottom: 1px solid rgba(240, 233, 220, 0.15); display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: baseline; }
+  .warning-stat-num { font-family: 'Fraunces', serif; font-weight: 600; font-size: 42px; line-height: 1; color: var(--gold-bright); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+  .warning-stat-label { font-family: 'Inter Tight', sans-serif; font-size: 13px; line-height: 1.4; color: rgba(240, 233, 220, 0.85); }
+  .letter-card { background: var(--paper); color: var(--ink); padding: 50px 40px; box-shadow: 0 30px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.05); position: relative; transform: rotate(-2deg); transition: transform 0.5s ease; }
+  .letter-card:hover { transform: rotate(0deg); }
+  .letter-stamp { position: absolute; top: 24px; right: 24px; font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.2em; color: var(--tomato); text-transform: uppercase; border: 1.5px solid var(--tomato); padding: 4px 10px; transform: rotate(8deg); }
+  .letter-from { font-family: 'Fraunces', serif; font-style: italic; font-size: 13px; color: var(--whisper); margin-bottom: 24px; }
+  .letter-greeting { font-family: 'Fraunces', serif; font-weight: 300; font-size: 26px; color: var(--ink); margin-bottom: 16px; letter-spacing: -0.01em; }
+  .letter-body { font-family: 'Fraunces', serif; font-weight: 300; font-size: 17px; line-height: 1.55; color: var(--ink-soft); margin-bottom: 16px; }
+  .letter-body .strike { color: var(--tomato); font-weight: 500; }
+  .letter-sign { font-family: 'Fraunces', serif; font-style: italic; font-weight: 400; font-size: 22px; color: var(--ink); margin-top: 24px; text-align: right; }
+
+  /* INSIGHT */
+  #insight { background: var(--paper); text-align: center; }
+  .insight-headline { font-family: 'Fraunces', serif; font-weight: 200; font-size: 96px; line-height: 0.92; letter-spacing: -0.04em; color: var(--ink); margin-bottom: 24px; }
+  .insight-headline .em { font-style: italic; color: var(--tomato); }
+  .insight-deck { font-family: 'Fraunces', serif; font-style: italic; font-size: 22px; line-height: 1.4; color: var(--ink-soft); max-width: 800px; margin: 0 auto 60px; }
+  .crisis-pair { display: flex; justify-content: center; align-items: center; gap: 40px; margin: 60px 0; }
+  .crisis-card { background: white; border: 2px solid var(--ink); padding: 32px 28px; width: 320px; text-align: left; cursor: pointer; transition: transform 0.4s ease, box-shadow 0.4s ease; position: relative; box-shadow: 6px 6px 0 var(--moss); }
+  .crisis-card:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--moss); }
+  .crisis-card.right { box-shadow: 6px 6px 0 var(--tomato); }
+  .crisis-card.right:hover { box-shadow: 9px 9px 0 var(--tomato); }
+  .crisis-icon { font-size: 38px; margin-bottom: 14px; }
+  .crisis-title { font-family: 'Fraunces', serif; font-weight: 600; font-size: 26px; color: var(--ink); margin-bottom: 8px; letter-spacing: -0.01em; }
+  .crisis-deck { font-family: 'Inter Tight', sans-serif; font-size: 13px; color: var(--ink-soft); line-height: 1.45; margin-bottom: 14px; }
+  .crisis-detail { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: 0.15em; color: var(--tomato); text-transform: uppercase; border-top: 1px solid var(--ghost); padding-top: 12px; }
+  .crisis-equals { font-family: 'Fraunces', serif; font-weight: 300; font-size: 80px; color: var(--tomato); line-height: 1; font-style: italic; }
+  .insight-punch { margin-top: 60px; font-family: 'Fraunces', serif; font-weight: 400; font-style: italic; font-size: 36px; line-height: 1.3; color: var(--ink); max-width: 900px; margin-left: auto; margin-right: auto; }
+  .insight-punch .em { font-style: normal; color: var(--tomato); font-weight: 600; }
+  .insight-punch .moss { color: var(--moss); font-weight: 600; font-style: normal; }
+
+  /* HUB */
+  #hub { background: linear-gradient(180deg, var(--paper) 0%, var(--paper-warm) 100%); min-height: 120vh; }
+  .hub-intro { text-align: center; margin-bottom: 60px; }
+  .hub-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.3em; color: var(--tomato); text-transform: uppercase; margin-bottom: 20px; }
+  .hub-headline { font-family: 'Fraunces', serif; font-weight: 200; font-size: 110px; line-height: 0.9; letter-spacing: -0.045em; color: var(--ink); margin-bottom: 20px; }
+  .hub-headline .em { font-style: italic; color: var(--moss); }
+  .hub-deck { font-family: 'Fraunces', serif; font-style: italic; font-size: 22px; color: var(--ink-soft); max-width: 700px; margin: 0 auto; }
+  .hub-experience { display: grid; grid-template-columns: 280px 1fr 320px; gap: 40px; max-width: 1400px; margin: 0 auto; align-items: center; }
+  .building-stage { position: relative; height: 600px; border: 2px solid var(--ink); background: rgba(255, 252, 244, 0.6); box-shadow: 12px 12px 0 var(--ink); cursor: pointer; }
+  .floor-int { position: absolute; left: 0; right: 0; border-bottom: 1.5px dashed var(--ink); display: flex; align-items: center; justify-content: space-between; padding: 0 28px; transition: background 0.4s ease, transform 0.4s ease; cursor: pointer; overflow: hidden; }
+  .floor-int:last-child { border-bottom: none; }
+  .floor-int.active { background: rgba(214, 59, 44, 0.12) !important; transform: scaleX(1.02); z-index: 5; }
+  .floor-int-label { font-family: 'Fraunces', serif; font-weight: 500; font-size: 22px; color: var(--ink); letter-spacing: -0.01em; transition: transform 0.3s ease; }
+  .floor-int-label .em { font-style: italic; font-weight: 400; }
+  .floor-int.active .floor-int-label { transform: translateX(8px); }
+  .floor-int-icon { width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; }
+  .floor-int-icon svg { width: 100%; height: 100%; stroke: var(--ink); stroke-width: 1.4; fill: none; transition: stroke 0.3s ease, transform 0.4s ease; }
+  .floor-int.active .floor-int-icon svg { stroke: var(--tomato); transform: scale(1.15) rotate(-5deg); }
+  .floor-rooftop { top: 0; height: 80px; background: linear-gradient(180deg, rgba(200, 148, 86, 0.3), rgba(200, 148, 86, 0.05)); }
+  .floor-lab { top: 80px; height: 120px; background: rgba(214, 59, 44, 0.05); }
+  .floor-people { top: 200px; height: 150px; background: rgba(47, 74, 44, 0.07); }
+  .floor-ground { top: 350px; height: 160px; background: rgba(214, 59, 44, 0.1); }
+  .floor-base { top: 510px; height: 90px; background: rgba(47, 74, 44, 0.15); }
+  .building-stage::before { content: 'PILOT HUB · SOFIELUND'; position: absolute; top: -32px; left: 0; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.25em; color: var(--whisper); }
+  .building-stage::after { content: 'CLICK TO EXPLORE FLOORS'; position: absolute; bottom: -32px; right: 0; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.25em; color: var(--tomato); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+  .floor-info { border-left: 3px solid var(--tomato); padding-left: 24px; min-height: 380px; }
+  .floor-info-tag { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.3em; color: var(--tomato); text-transform: uppercase; margin-bottom: 12px; }
+  .floor-info-name { font-family: 'Fraunces', serif; font-weight: 400; font-size: 36px; line-height: 1; color: var(--ink); letter-spacing: -0.02em; margin-bottom: 16px; }
+  .floor-info-name-em { font-style: italic; }
+  .floor-info-desc { font-family: 'Fraunces', serif; font-style: italic; font-size: 17px; line-height: 1.4; color: var(--ink-soft); margin-bottom: 20px; min-height: 70px; }
+  .floor-info-list { list-style: none; }
+  .floor-info-list li { font-family: 'Inter Tight', sans-serif; font-size: 13px; line-height: 1.5; color: var(--ink); padding: 6px 0; display: flex; gap: 10px; align-items: baseline; border-bottom: 1px dotted var(--ghost); }
+  .floor-info-list li:last-child { border-bottom: none; }
+  .floor-info-list li::before { content: '→'; color: var(--tomato); font-family: 'Fraunces', serif; }
+  .hub-guide { border-right: 1px solid var(--ghost); padding-right: 24px; text-align: right; }
+  .hub-guide-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.25em; color: var(--whisper); text-transform: uppercase; margin-bottom: 16px; }
+  .hub-guide-text { font-family: 'Fraunces', serif; font-style: italic; font-weight: 300; font-size: 19px; line-height: 1.45; color: var(--ink-soft); }
+  .hub-guide-text strong { font-style: normal; color: var(--tomato); font-weight: 600; }
+
+  /* DAY */
+  #day { background: linear-gradient(180deg, #1c1611 0%, #2a1f17 100%); color: var(--paper); min-height: 130vh; padding-top: 100px; }
+  #day .chapter-num { color: rgba(240, 233, 220, 0.5); }
+  #day .chapter-num::after { background: rgba(240, 233, 220, 0.3); }
+  #day .chapter-num strong { color: var(--gold-bright); }
+  .day-intro { text-align: center; margin-bottom: 80px; }
+  .day-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.3em; color: var(--gold-bright); text-transform: uppercase; margin-bottom: 20px; }
+  .day-headline { font-family: 'Fraunces', serif; font-weight: 200; font-size: 96px; line-height: 0.9; letter-spacing: -0.045em; color: var(--paper); margin-bottom: 16px; }
+  .day-headline .em { font-style: italic; color: var(--gold-bright); }
+  .day-byline { font-family: 'Fraunces', serif; font-style: italic; font-size: 18px; color: rgba(240, 233, 220, 0.7); }
+  .day-timeline { max-width: 900px; margin: 0 auto; position: relative; padding-left: 80px; }
+  .day-timeline::before { content: ''; position: absolute; left: 30px; top: 0; bottom: 0; width: 1px; background: linear-gradient(180deg, transparent, rgba(240, 233, 220, 0.3) 10%, rgba(240, 233, 220, 0.3) 90%, transparent); }
+  .moment { margin-bottom: 50px; position: relative; opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .moment.in-view { opacity: 1; transform: translateY(0); }
+  .moment-time { position: absolute; left: -80px; top: 0; font-family: 'Fraunces', serif; font-weight: 600; font-size: 26px; color: var(--gold-bright); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; width: 60px; text-align: right; }
+  .moment-dot { position: absolute; left: -52px; top: 12px; width: 12px; height: 12px; border-radius: 50%; background: var(--gold-bright); box-shadow: 0 0 0 4px rgba(232, 176, 79, 0.2); }
+  .moment-content { background: rgba(240, 233, 220, 0.06); backdrop-filter: blur(10px); border: 1px solid rgba(240, 233, 220, 0.15); padding: 24px 28px; border-radius: 2px; }
+  .moment-place { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: 0.25em; color: var(--gold-bright); text-transform: uppercase; margin-bottom: 10px; }
+  .moment-text { font-family: 'Fraunces', serif; font-weight: 300; font-size: 19px; line-height: 1.5; color: var(--paper); }
+  .moment-text .em { font-style: italic; color: var(--gold-bright); }
+  .moment-text strong { font-weight: 600; color: white; }
+
+  /* NETWORK */
+  #network { background: var(--paper); text-align: center; }
+  .network-headline { font-family: 'Fraunces', serif; font-weight: 200; font-size: 96px; line-height: 0.9; letter-spacing: -0.045em; color: var(--ink); margin-bottom: 20px; }
+  .network-headline .em { font-style: italic; color: var(--tomato); }
+  .network-deck { font-family: 'Fraunces', serif; font-style: italic; font-size: 22px; color: var(--ink-soft); max-width: 700px; margin: 0 auto 60px; }
+  .map-stage { position: relative; width: 800px; height: 500px; margin: 0 auto; background: var(--paper-warm); border: 2px solid var(--ink); box-shadow: 12px 12px 0 var(--moss); }
+  .map-stage svg { width: 100%; height: 100%; }
+  .map-controls { position: absolute; bottom: -60px; left: 0; right: 0; display: flex; justify-content: center; gap: 8px; }
+  .map-year-btn { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.15em; background: white; border: 1.5px solid var(--ink); padding: 12px 22px; cursor: pointer; transition: all 0.3s ease; font-weight: 600; }
+  .map-year-btn:hover { background: var(--ink); color: var(--paper); }
+  .map-year-btn.active { background: var(--tomato); color: var(--paper); border-color: var(--tomato); box-shadow: 4px 4px 0 var(--ink); }
+  .map-counter { position: absolute; top: 24px; right: 24px; background: rgba(255,255,255,0.85); backdrop-filter: blur(10px); padding: 12px 18px; border: 1.5px solid var(--ink); text-align: left; }
+  .map-counter-label { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.25em; color: var(--whisper); text-transform: uppercase; margin-bottom: 4px; }
+  .map-counter-num { font-family: 'Fraunces', serif; font-weight: 600; font-size: 32px; color: var(--tomato); line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; display: flex; align-items: baseline; gap: 4px; }
+  .map-counter-year { font-size: 14px; color: var(--ink-soft); font-weight: 400; }
+  .hub-marker { fill: var(--tomato); stroke: var(--ink); stroke-width: 1.5; cursor: pointer; transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); transform-origin: center; transform-box: fill-box; }
+  .hub-marker.hidden { opacity: 0; transform: scale(0); }
+  .hub-marker.visible { opacity: 1; transform: scale(1); }
+  .hub-radius { fill: rgba(214, 59, 44, 0.06); stroke: rgba(214, 59, 44, 0.2); stroke-width: 0.8; pointer-events: none; opacity: 0; transition: opacity 0.6s ease; }
+  .hub-radius.visible { opacity: 1; }
+  .map-coast { fill: rgba(107, 140, 163, 0.15); stroke: var(--sky); stroke-width: 1; stroke-dasharray: 3 4; }
+  .map-river { stroke: var(--sky); stroke-width: 1.5; fill: none; opacity: 0.6; }
+  .district-label { font-family: 'JetBrains Mono', monospace; font-size: 8px; letter-spacing: 0.2em; fill: var(--whisper); text-transform: uppercase; }
+  .compass { font-family: 'JetBrains Mono', monospace; font-size: 9px; fill: var(--whisper); letter-spacing: 0.2em; }
+
+  /* WINS */
+  #wins { background: var(--paper); padding-top: 100px; }
+  .wins-headline { text-align: center; font-family: 'Fraunces', serif; font-weight: 200; font-size: 96px; line-height: 0.9; letter-spacing: -0.045em; color: var(--ink); margin-bottom: 16px; }
+  .wins-headline .em { font-style: italic; color: var(--tomato); }
+  .wins-deck { text-align: center; font-family: 'Fraunces', serif; font-style: italic; font-size: 20px; color: var(--ink-soft); max-width: 700px; margin: 0 auto 80px; }
+  .wins-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 1300px; margin: 0 auto; }
+  .win-card { background: white; border: 1.5px solid var(--ink); padding: 28px 26px; position: relative; transition: transform 0.4s ease, box-shadow 0.4s ease; cursor: pointer; }
+  .win-card:nth-child(odd) { box-shadow: 5px 5px 0 var(--moss); }
+  .win-card:nth-child(even) { box-shadow: 5px 5px 0 var(--tomato); }
+  .win-card:hover { transform: translate(-3px, -3px); }
+  .win-card:nth-child(odd):hover { box-shadow: 8px 8px 0 var(--moss); }
+  .win-card:nth-child(even):hover { box-shadow: 8px 8px 0 var(--tomato); }
+  .win-emoji { font-size: 42px; margin-bottom: 14px; display: block; }
+  .win-who { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.25em; color: var(--tomato); text-transform: uppercase; margin-bottom: 6px; font-weight: 700; }
+  .win-name { font-family: 'Fraunces', serif; font-weight: 600; font-size: 24px; color: var(--ink); margin-bottom: 14px; letter-spacing: -0.01em; }
+  .win-name .em { font-style: italic; font-weight: 400; color: var(--whisper); font-size: 14px; }
+  .win-text { font-family: 'Inter Tight', sans-serif; font-size: 13px; line-height: 1.5; color: var(--ink-soft); }
+
+  /* CLOSING */
+  #closing { background: linear-gradient(135deg, var(--tomato-deep) 0%, var(--tomato) 100%); color: var(--paper); text-align: center; align-items: center; justify-content: center; min-height: 100vh; position: relative; overflow: hidden; }
+  #closing::before { content: '"'; position: absolute; top: -80px; left: 50%; transform: translateX(-50%); font-family: 'Fraunces', serif; font-weight: 200; font-style: italic; font-size: 600px; color: rgba(255, 255, 255, 0.05); line-height: 1; }
+  .closing-content { max-width: 1000px; position: relative; z-index: 2; }
+  .closing-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.4em; color: rgba(240, 233, 220, 0.8); text-transform: uppercase; margin-bottom: 30px; }
+  .closing-line { font-family: 'Fraunces', serif; font-weight: 200; font-size: 100px; line-height: 0.95; letter-spacing: -0.04em; color: var(--paper); margin-bottom: 40px; }
+  .closing-line .em { font-style: italic; font-weight: 300; }
+  .closing-tagline { font-family: 'Fraunces', serif; font-style: italic; font-weight: 300; font-size: 32px; color: rgba(240, 233, 220, 0.9); margin-bottom: 50px; letter-spacing: -0.01em; }
+  .closing-meta { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.3em; color: rgba(240, 233, 220, 0.6); text-transform: uppercase; border-top: 1px solid rgba(240, 233, 220, 0.3); padding-top: 24px; margin: 0 auto; max-width: 500px; display: flex; justify-content: space-between; align-items: center; }
+  .closing-meta strong { color: var(--paper); }
+  .restart-btn { margin-top: 30px; background: transparent; color: var(--paper); border: 1.5px solid rgba(240, 233, 220, 0.5); padding: 14px 32px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; cursor: pointer; transition: all 0.3s ease; }
+  .restart-btn:hover { background: var(--paper); color: var(--tomato); }
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity 1s ease, transform 1s ease; }
+  .reveal.in-view { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<div class="hud" id="hud">
+  <div class="hud-mark">Global Food Hub · Malmö 2050</div>
+  <div class="hud-progress">
+    <div class="hud-track"><div class="hud-fill" id="hudFill"></div></div>
+  </div>
+  <div class="hud-chapter">
+    <span>CH. </span><span id="hudChapterNum">0</span><span> — </span><span class="hud-chapter-title" id="hudChapterTitle">Cover</span>
+  </div>
+</div>
+
+<section class="chapter" id="cover" data-chapter="0" data-title="Cover">
+  <span class="seed" style="left:12%;top:18%;width:6px;height:6px;animation-delay:0.2s"></span>
+  <span class="seed" style="left:88%;top:22%;width:5px;height:5px;animation-delay:0.5s"></span>
+  <span class="seed" style="left:18%;top:75%;width:7px;height:7px;animation-delay:0.8s;background:var(--tomato);"></span>
+  <span class="seed" style="left:82%;top:78%;width:6px;height:6px;animation-delay:1.1s;background:var(--moss);"></span>
+  <span class="seed" style="left:50%;top:14%;width:4px;height:4px;animation-delay:1.4s"></span>
+
+  <div class="cover-meta">A Vision · Stormathon · Malmö 2026 → 2050</div>
+  <h1 class="cover-title">Malmö<span class="em">,</span> 2050<span class="em">.</span></h1>
+  <p class="cover-deck">A vision you can walk through.<br>Five chapters · seven minutes · one city remade by the people who arrived in it.</p>
+
+  <div class="scroll-cue">
+    <span class="scroll-cue-text">Scroll to begin</span>
+    <span class="scroll-cue-arrow"></span>
+  </div>
+</section>
+
+<section class="chapter" id="warning" data-chapter="1" data-title="The Warning">
+  <div class="chapter-num">Chapter <strong>01</strong> · The warning</div>
+  <div class="warning-content">
+    <div>
+      <div class="warning-eyebrow">Dispatch from 2035</div>
+      <h2 class="warning-headline">First<br>the food.<br>Then the<br><span class="em">teenagers.</span></h2>
+      <div class="warning-stats">
+        <div class="warning-stat">
+          <div class="warning-stat-num">4<sup>th</sup></div>
+          <div class="warning-stat-label">Most international city in the world — yet newcomers locked out of work entirely.</div>
+        </div>
+        <div class="warning-stat">
+          <div class="warning-stat-num">1.2M kr</div>
+          <div class="warning-stat-label">Price of a single allotment. Food anxiety has outpaced the condo market.</div>
+        </div>
+        <div class="warning-stat">
+          <div class="warning-stat-num">↑</div>
+          <div class="warning-stat-label">Homeland Harvest rising in the polls — promising sovereignty through exclusion.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="letter-card">
+      <div class="letter-stamp">Sept 5, 2035</div>
+      <div class="letter-from">— left on the kitchen table</div>
+      <div class="letter-greeting">Hi Mom, Dad,</div>
+      <p class="letter-body">I'm okay. I know you're worried, and I'm sorry for disappearing like this. But I tried so many times to talk to you. You never listen.</p>
+      <p class="letter-body">You fight so hard to hold on to your old life. <span class="strike">You don't realize everything's already changed</span>, and I can't forgive you for letting it get this far.</p>
+      <p class="letter-body">That's why I've decided to leave. There's no future here, not in Malmö, not like this. Homeland Harvest seems to be the only ones working for real change.</p>
+      <p class="letter-body">I'm leaving my phone here so you can't trace me.</p>
+      <div class="letter-sign">Love you, Ella.</div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="insight" data-chapter="2" data-title="The Insight">
+  <div class="chapter-num">Chapter <strong>02</strong> · The insight</div>
+  <h2 class="insight-headline reveal">What if both crises<br>have <span class="em">one solution?</span></h2>
+  <p class="insight-deck reveal">Two stories nobody connects. They are the same story.</p>
+
+  <div class="crisis-pair reveal">
+    <div class="crisis-card">
+      <div class="crisis-icon">🥬</div>
+      <div class="crisis-title">The Food Crisis</div>
+      <div class="crisis-deck">Indoor farms keep failing. Allotments speculate to 1.2M kr. Supply chains fragile. Heritage seed knowledge dying.</div>
+      <div class="crisis-detail">Production ≠ distribution</div>
+    </div>
+
+    <div class="crisis-equals">=</div>
+
+    <div class="crisis-card right">
+      <div class="crisis-icon">👐</div>
+      <div class="crisis-title">The Job Crisis</div>
+      <div class="crisis-deck">Newcomers locked out of Swedish job market. Diaspora food knowledge unrecognized. Integration without belonging.</div>
+      <div class="crisis-detail">Skills ≠ entry point</div>
+    </div>
+  </div>
+
+  <p class="insight-punch reveal">The people <span class="em">locked out of work</span><br>are the ones whose grandmothers<br>know how to <span class="moss">feed the city.</span></p>
+</section>
+
+<section class="chapter" id="hub" data-chapter="3" data-title="The Hub">
+  <div class="chapter-num">Chapter <strong>03</strong> · The hub</div>
+
+  <div class="hub-intro reveal">
+    <div class="hub-eyebrow">The proposal</div>
+    <h2 class="hub-headline">The <span class="em">Hub.</span></h2>
+    <p class="hub-deck">An empty building, reborn. One per district. Click any floor.</p>
+  </div>
+
+  <div class="hub-experience reveal">
+    <div class="hub-guide">
+      <div class="hub-guide-eyebrow">How to read it</div>
+      <p class="hub-guide-text">Five floors. Each floor solves something the city already needs. <strong>Click each floor</strong> to see what lives there — and who it's for.</p>
+    </div>
+
+    <div class="building-stage" id="building">
+      <div class="floor-int floor-rooftop" data-floor="rooftop">
+        <div class="floor-int-label">Solar &amp; <span class="em">honey</span></div>
+        <div class="floor-int-icon">
+          <svg viewBox="0 0 50 50">
+            <circle cx="25" cy="25" r="7"/><line x1="25" y1="6" x2="25" y2="12"/><line x1="25" y1="38" x2="25" y2="44"/>
+            <line x1="6" y1="25" x2="12" y2="25"/><line x1="38" y1="25" x2="44" y2="25"/>
+            <line x1="11" y1="11" x2="15" y2="15"/><line x1="35" y1="35" x2="39" y2="39"/>
+            <line x1="39" y1="11" x2="35" y2="15"/><line x1="15" y1="35" x2="11" y2="39"/>
+          </svg>
+        </div>
+      </div>
+      <div class="floor-int floor-lab" data-floor="lab">
+        <div class="floor-int-label">The <span class="em">Food Lab</span></div>
+        <div class="floor-int-icon">
+          <svg viewBox="0 0 50 50">
+            <path d="M18 10 v12 L11 36 a2 2 0 0 0 2 3 h24 a2 2 0 0 0 2-3 L32 22 V10"/>
+            <line x1="14" y1="10" x2="36" y2="10"/>
+            <circle cx="20" cy="32" r="2" fill="currentColor"/>
+            <circle cx="28" cy="36" r="1.4" fill="currentColor"/>
+          </svg>
+        </div>
+      </div>
+      <div class="floor-int floor-people" data-floor="people">
+        <div class="floor-int-label">People <span class="em">floor</span></div>
+        <div class="floor-int-icon">
+          <svg viewBox="0 0 50 50">
+            <circle cx="18" cy="18" r="4.5"/><circle cx="32" cy="18" r="4.5"/>
+            <path d="M9 38 a8 8 0 0 1 16 0"/><path d="M25 38 a8 8 0 0 1 16 0"/>
+          </svg>
+        </div>
+      </div>
+      <div class="floor-int floor-ground" data-floor="ground">
+        <div class="floor-int-label">Kitchen, market, <span class="em">commons</span></div>
+        <div class="floor-int-icon">
+          <svg viewBox="0 0 50 50">
+            <path d="M14 18 a10 10 0 0 1 20 0 v10 H14 z"/>
+            <line x1="11" y1="28" x2="38" y2="28"/>
+            <path d="M19 28 v10 M30 28 v10"/>
+            <circle cx="25" cy="12" r="2" fill="currentColor"/>
+          </svg>
+        </div>
+      </div>
+      <div class="floor-int floor-base" data-floor="base">
+        <div class="floor-int-label">Self-sufficient <span class="em">base</span></div>
+        <div class="floor-int-icon">
+          <svg viewBox="0 0 50 50">
+            <path d="M25 10 C 17 22, 14 28, 14 33 a11 11 0 0 0 22 0 c 0 -5 -3 -11 -11 -23 z"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="floor-info" id="floorInfo">
+      <div class="floor-info-tag" id="infoTag">Floor R · rooftop</div>
+      <h3 class="floor-info-name" id="infoName"></h3>
+      <p class="floor-info-desc" id="infoDesc"></p>
+      <ul class="floor-info-list" id="infoList"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="day" data-chapter="4" data-title="A Day in 2050">
+  <div class="chapter-num">Chapter <strong>04</strong> · A day in 2050</div>
+
+  <div class="day-intro">
+    <div class="day-eyebrow">Tuesday · 26 August 2050 · Sofielund</div>
+    <h2 class="day-headline">Yusra's <span class="em">Tuesday.</span></h2>
+    <p class="day-byline">She arrived 11 months ago from Khartoum. This is what a normal day looks like.</p>
+  </div>
+
+  <div class="day-timeline">
+    <div class="moment">
+      <div class="moment-time">06:30</div>
+      <div class="moment-dot"></div>
+      <div class="moment-content">
+        <div class="moment-place">Rooftop · home</div>
+        <div class="moment-text">Daughter Lina is already on the rooftop checking the <em class="em">okra</em>. A Sudanese variety nobody in Malmö grew until Yusra brought the seeds in her welcome bag. The municipal seed librarian made copies the next week.</div>
+      </div>
+    </div>
+    <div class="moment">
+      <div class="moment-time">07:15</div>
+      <div class="moment-dot"></div>
+      <div class="moment-content">
+        <div class="moment-place">Sofielund Food Hub · 4 min walk</div>
+        <div class="moment-text">Walks to her <strong>Welcome Apprenticeship</strong>. Third rotation: fermentation lab. Mr. Park, a Korean elder, is teaching her techniques that map almost exactly onto her grandmother's pickled okra.</div>
+      </div>
+    </div>
+    <div class="moment">
+      <div class="moment-time">09:00</div>
+      <div class="moment-dot"></div>
+      <div class="moment-content">
+        <div class="moment-place">Food Lab · with kids</div>
+        <div class="moment-text">Twelve-year-olds from Rosengård arrive. Yusra teaches them how to <em class="em">read the moisture in fermentation crocks</em>. Elias asks her — in Arabic — if she'll be at the Harvest Parade. Nobody finds it remarkable.</div>
+      </div>
+    </div>
+    <div class="moment">
+      <div class="moment-time">11:00</div>
+      <div class="moment-dot"></div>
+      <div class="moment-content">
+        <div class="moment-place">Möllevången restaurant</div>
+        <div class="moment-text">B2B agent pings: Möllevången restaurant needs 4kg oyster mushrooms. She walks them over — 8 minutes. <strong>Earns 340 CalorieCredits + 180 kr direct.</strong> No middleman. The chef asks her to cater an event next month.</div>
+      </div>
+    </div>
+    <div class="moment">
+      <div class="moment-time">13:00</div>
+      <div class="moment-dot"></div>
+      <div class="moment-content">
+        <div class="moment-place">Hub intake council</div>
+        <div class="moment-text">She sits in on intake for two new arrivals — a Ukrainian, an Eritrean. Her job is to ask one question: <em class="em">"What did your grandmother grow?"</em> The answer decides which rotation each will start with.</div>
+      </div>
+    </div>
+    <div class="moment">
+      <div class="moment-time">19:00</div>
+      <div class="moment-dot"></div>
+      <div class="moment-content">
+        <div class="moment-place">Kitchen · home</div>
+        <div class="moment-text">Video-calls her mother in Port Sudan. <em class="em">"Are you eating?"</em> Yusra laughs, turns the camera to the table — okra stew, Hub sourdough, Mr. Park's fermented carrots, honey from the Möllevången rooftops. <strong>"I'm eating. I'm feeding."</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="network" data-chapter="5" data-title="The Network">
+  <div class="chapter-num">Chapter <strong>05</strong> · The network</div>
+
+  <h2 class="network-headline reveal">From one Hub<br>to <span class="em">a city remade.</span></h2>
+  <p class="network-deck reveal">Watch Malmö grow its food sovereignty network across 24 years.</p>
+
+  <div class="map-stage reveal">
+    <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet">
+      <path class="map-coast" d="M 0 100 Q 80 150, 60 250 T 100 400 L 0 500 Z"/>
+      <path class="map-river" d="M 100 200 Q 250 220, 380 250 T 700 280"/>
+
+      <text class="district-label" x="180" y="180">VÄSTRA HAMNEN</text>
+      <text class="district-label" x="280" y="290">CENTRUM</text>
+      <text class="district-label" x="450" y="200">ROSENGÅRD</text>
+      <text class="district-label" x="200" y="380">SOFIELUND</text>
+      <text class="district-label" x="500" y="380">FOSIE</text>
+      <text class="district-label" x="600" y="180">HUSIE</text>
+      <text class="district-label" x="380" y="450">LIMHAMN</text>
+
+      <text class="compass" x="730" y="50">N ↑</text>
+      <text class="compass" x="20" y="490">ØRESUND →</text>
+
+      <circle class="hub-radius" cx="240" cy="370" r="60" data-from="2026"/>
+      <circle class="hub-marker" cx="240" cy="370" r="6" data-from="2026"/>
+
+      <circle class="hub-radius" cx="220" cy="200" r="60" data-from="2030"/>
+      <circle class="hub-marker" cx="220" cy="200" r="6" data-from="2030"/>
+
+      <circle class="hub-radius" cx="450" cy="220" r="60" data-from="2030"/>
+      <circle class="hub-marker" cx="450" cy="220" r="6" data-from="2030"/>
+
+      <circle class="hub-radius" cx="320" cy="320" r="60" data-from="2030"/>
+      <circle class="hub-marker" cx="320" cy="320" r="6" data-from="2030"/>
+
+      <circle class="hub-radius" cx="540" cy="350" r="60" data-from="2030"/>
+      <circle class="hub-marker" cx="540" cy="350" r="6" data-from="2030"/>
+
+      <g id="hubs2040"></g>
+      <g id="hubs2050"></g>
+    </svg>
+
+    <div class="map-counter">
+      <div class="map-counter-label">Hubs in network</div>
+      <div class="map-counter-num">
+        <span id="hubCountValue">1</span>
+        <span class="map-counter-year" id="hubCountYear">/ 2026</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="map-controls">
+    <button class="map-year-btn active" data-year="2026">2026 · Pilot</button>
+    <button class="map-year-btn" data-year="2030">2030 · Five</button>
+    <button class="map-year-btn" data-year="2040">2040 · Network</button>
+    <button class="map-year-btn" data-year="2050">2050 · Citywide</button>
+  </div>
+</section>
+
+<section class="chapter" id="wins" data-chapter="6" data-title="Who wins">
+  <div class="chapter-num">Chapter <strong>06</strong> · Who wins</div>
+
+  <h2 class="wins-headline reveal">Six <span class="em">people</span> + one planet.</h2>
+  <p class="wins-deck reveal">Every actor in the system gets something they couldn't get before.</p>
+
+  <div class="wins-grid">
+    <div class="win-card reveal">
+      <span class="win-emoji">🧕🏽</span>
+      <div class="win-who">Newcomer</div>
+      <div class="win-name">Yusra <span class="em">— arrived 11 months ago</span></div>
+      <p class="win-text">A real first paid job within three weeks. Diaspora mentor. Language by doing. Equity in the commons she helps build.</p>
+    </div>
+    <div class="win-card reveal">
+      <span class="win-emoji">👨‍👩‍👧</span>
+      <div class="win-who">Locals</div>
+      <div class="win-name">Swedish families</div>
+      <p class="win-text">Affordable food, market, shared kitchen, kids' programs. The neighbourhood comes alive again.</p>
+    </div>
+    <div class="win-card reveal">
+      <span class="win-emoji">🌱</span>
+      <div class="win-who">Teens</div>
+      <div class="win-name">The next <span class="em">Ella</span></div>
+      <p class="win-text">A reason to stay. Meaning, work, community — without joining Homeland Harvest.</p>
+    </div>
+    <div class="win-card reveal">
+      <span class="win-emoji">🏛️</span>
+      <div class="win-who">The City</div>
+      <div class="win-name">Malmö Stad</div>
+      <p class="win-text">Three crises solved at once: jobs, integration, food sovereignty. Empty buildings activated at minimal cost.</p>
+    </div>
+    <div class="win-card reveal">
+      <span class="win-emoji">🍳</span>
+      <div class="win-who">Restaurants</div>
+      <div class="win-name">Möllevången <span class="em">chefs</span></div>
+      <p class="win-text">Reliable small-batch supply two streets away. The B2B link they could never get before.</p>
+    </div>
+    <div class="win-card reveal">
+      <span class="win-emoji">🌍</span>
+      <div class="win-who">The Planet</div>
+      <div class="win-name">Soil, sea, pollinators</div>
+      <p class="win-text">Heritage seeds, low-carbon food miles, self-sufficient buildings, rooftop apiaries.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="closing" data-chapter="7" data-title="The Closing">
+  <div class="closing-content">
+    <div class="closing-eyebrow">Malmö 2050</div>
+    <h2 class="closing-line">We don't <span class="em">integrate</span><br>newcomers.<br>We <span class="em">rely</span> on them.</h2>
+    <p class="closing-tagline">"Sovereignty is shared, or it's a siege."</p>
+
+    <div class="closing-meta">
+      <span>Stormathon · Malmö</span>
+      <span><strong>Global Food Hub</strong></span>
+      <span>2026 → 2050</span>
+    </div>
+
+    <button class="restart-btn" id="restartBtn">↑ Walk it again</button>
+  </div>
+</section>
+
+<script>
+(function(){
+  const hud = document.getElementById('hud');
+  const fill = document.getElementById('hudFill');
+  const chapterNum = document.getElementById('hudChapterNum');
+  const chapterTitle = document.getElementById('hudChapterTitle');
+  const chapters = document.querySelectorAll('.chapter');
+
+  function updateHUD() {
+    const scrollY = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = Math.min(scrollY / docHeight, 1);
+    fill.style.transform = 'scaleX(' + progress + ')';
+
+    if (scrollY > window.innerHeight * 0.5) hud.classList.add('visible');
+    else hud.classList.remove('visible');
+
+    const viewportMid = scrollY + window.innerHeight / 2;
+    let current = chapters[0];
+    chapters.forEach(c => { if (c.offsetTop <= viewportMid) current = c; });
+    chapterNum.textContent = current.dataset.chapter;
+    chapterTitle.textContent = current.dataset.title;
+  }
+  window.addEventListener('scroll', updateHUD, { passive: true });
+  updateHUD();
+
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('in-view');
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal, .moment').forEach(el => revealObserver.observe(el));
+
+  function setFloorName(parent, mainText, italicText) {
+    parent.replaceChildren();
+    parent.appendChild(document.createTextNode(mainText));
+    if (italicText) {
+      const em = document.createElement('span');
+      em.className = 'floor-info-name-em';
+      em.textContent = italicText;
+      parent.appendChild(em);
+    }
+  }
+  function setFloorList(parent, items) {
+    parent.replaceChildren();
+    items.forEach(text => {
+      const li = document.createElement('li');
+      li.textContent = text;
+      parent.appendChild(li);
+    });
+  }
+
+  const floorData = {
+    rooftop: {
+      tag: 'Floor R · rooftop',
+      mainName: 'Solar & ', italicName: 'honey',
+      desc: 'The building powers itself, feeds the bees, and makes a quiet roof garden visible from across the canal.',
+      list: [
+        'Photovoltaic array — full building self-sufficient',
+        'Rooftop garden + perennial herbs',
+        'Beehives — pollinators for surrounding allotments',
+        'Visible to the street — invites curiosity'
+      ]
+    },
+    lab: {
+      tag: 'Floor 03 · lab',
+      mainName: 'The ', italicName: 'Food Lab',
+      desc: 'Where the science happens. Mushrooms, bioreactors, vertical farming — and the room where SLU and MAU researchers work alongside diaspora elders.',
+      list: [
+        'Mushroom cultivation (Citadel-style cellar method)',
+        'Fermentation cathedral (Korean, Polish, Sudanese traditions)',
+        'Vertical farming + heritage seed library',
+        'Bioreactor experiments (Curve Biotech partnership)',
+        'University research residencies'
+      ]
+    },
+    people: {
+      tag: 'Floor 02 · people',
+      mainName: 'The ', italicName: 'People Floor',
+      desc: "The heart. Where newcomers meet mentors, kids meet elders, and Swedish gets learned by doing — not by sitting in a classroom.",
+      list: [
+        'Welcome Apprenticeship coordinator desks',
+        'Diaspora mentor lounges',
+        'Workshop rooms (teens, women, seniors)',
+        'Kids zone — programmed daily',
+        'Co-working + food-business consulting'
+      ]
+    },
+    ground: {
+      tag: 'Floor 01 · ground',
+      mainName: 'Kitchen, market & ', italicName: 'commons',
+      desc: 'The face of the Hub. The neighbourhood living room. Open to the street, walkable from anywhere within 400m.',
+      list: [
+        'Shared community kitchen — rentable, accessible',
+        'Daily market hall — diaspora producers sell direct',
+        "Eating space — people's kitchens, weekly events",
+        'Pop-up food trucks — outside courtyard',
+        'B2B pickup point for restaurants & schools'
+      ]
+    },
+    base: {
+      tag: 'Floor B · base',
+      mainName: 'Self-sufficient ', italicName: 'base',
+      desc: 'Where the building closes its own loops. Water, energy, waste — all designed so the Hub costs almost nothing to run.',
+      list: [
+        'Rainwater collection for plants & toilets',
+        'Greywater reuse — kitchen → garden',
+        'On-site composting (kitchen waste → soil)',
+        'Low-energy infrastructure throughout',
+        'Crop waste → mycelium lab inputs'
+      ]
+    }
+  };
+
+  const floors = document.querySelectorAll('.floor-int');
+  const infoTag = document.getElementById('infoTag');
+  const infoName = document.getElementById('infoName');
+  const infoDesc = document.getElementById('infoDesc');
+  const infoList = document.getElementById('infoList');
+
+  function activateFloor(floorKey) {
+    const data = floorData[floorKey];
+    if (!data) return;
+    infoTag.textContent = data.tag;
+    setFloorName(infoName, data.mainName, data.italicName);
+    infoDesc.textContent = data.desc;
+    setFloorList(infoList, data.list);
+  }
+
+  floors.forEach(floor => {
+    floor.addEventListener('click', () => {
+      floors.forEach(f => f.classList.remove('active'));
+      floor.classList.add('active');
+      activateFloor(floor.dataset.floor);
+    });
+  });
+  floors[0].classList.add('active');
+  activateFloor('rooftop');
+
+  // MAP
+  const svg = document.querySelector('#network svg');
+  const hubs2040Container = document.getElementById('hubs2040');
+  const hubs2050Container = document.getElementById('hubs2050');
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+
+  const seed2040 = [
+    [180, 250], [260, 180], [290, 240], [380, 220], [340, 270], [170, 330],
+    [200, 410], [280, 380], [350, 350], [400, 310], [430, 270], [490, 280],
+    [520, 220], [560, 270], [600, 330], [580, 230], [620, 250], [660, 300],
+    [470, 380], [430, 410], [380, 410], [320, 420], [260, 320], [220, 290],
+    [320, 240], [380, 170], [440, 180], [510, 320], [550, 410], [380, 350],
+    [240, 250], [410, 250], [490, 380], [560, 380], [620, 380], [240, 430],
+    [180, 280], [220, 360], [310, 290], [400, 280], [470, 250], [330, 200],
+    [560, 200], [620, 210]
+  ];
+  const seed2050 = [
+    [150, 210], [170, 240], [200, 220], [250, 220], [280, 200], [310, 220],
+    [350, 200], [400, 200], [440, 200], [500, 220], [540, 230], [580, 250],
+    [620, 270], [660, 320], [690, 350], [200, 350], [250, 360], [300, 350],
+    [350, 380], [400, 370], [450, 360], [500, 350], [550, 370], [600, 400],
+    [180, 380], [220, 420], [260, 440], [320, 440], [370, 440], [420, 440],
+    [470, 420], [510, 410], [550, 440], [600, 440], [200, 270], [240, 290],
+    [280, 280], [340, 300], [390, 290], [430, 320], [480, 310], [520, 280],
+    [580, 290], [630, 230], [670, 250]
+  ];
+
+  function makeMarker(x, y, year) {
+    const radius = document.createElementNS(SVG_NS, 'circle');
+    radius.setAttribute('cx', x); radius.setAttribute('cy', y); radius.setAttribute('r', 50);
+    radius.setAttribute('class', 'hub-radius'); radius.setAttribute('data-from', year);
+
+    const marker = document.createElementNS(SVG_NS, 'circle');
+    marker.setAttribute('cx', x); marker.setAttribute('cy', y); marker.setAttribute('r', 4);
+    marker.setAttribute('class', 'hub-marker'); marker.setAttribute('data-from', year);
+    return [radius, marker];
+  }
+
+  seed2040.forEach(([x, y]) => {
+    const [radius, marker] = makeMarker(x, y, 2040);
+    hubs2040Container.appendChild(radius);
+    hubs2040Container.appendChild(marker);
+  });
+  seed2050.forEach(([x, y]) => {
+    const [radius, marker] = makeMarker(x, y, 2050);
+    hubs2050Container.appendChild(radius);
+    hubs2050Container.appendChild(marker);
+  });
+
+  const yearButtons = document.querySelectorAll('.map-year-btn');
+  const hubCountValue = document.getElementById('hubCountValue');
+  const hubCountYear = document.getElementById('hubCountYear');
+  const allMarkers = svg.querySelectorAll('.hub-marker');
+  const allRadii = svg.querySelectorAll('.hub-radius');
+
+  function setYear(targetYear) {
+    yearButtons.forEach(b => {
+      b.classList.toggle('active', parseInt(b.dataset.year) === targetYear);
+    });
+    let visibleCount = 0;
+    allMarkers.forEach(m => {
+      const from = parseInt(m.dataset.from);
+      if (from <= targetYear) { m.classList.add('visible'); m.classList.remove('hidden'); visibleCount++; }
+      else { m.classList.remove('visible'); m.classList.add('hidden'); }
+    });
+    allRadii.forEach(r => {
+      const from = parseInt(r.dataset.from);
+      if (from <= targetYear && targetYear >= 2050) r.classList.add('visible');
+      else if (targetYear === 2026 && from === 2026) r.classList.add('visible');
+      else r.classList.remove('visible');
+    });
+    hubCountValue.textContent = String(visibleCount);
+    hubCountYear.textContent = '/ ' + targetYear;
+  }
+
+  yearButtons.forEach(btn => {
+    btn.addEventListener('click', () => setYear(parseInt(btn.dataset.year)));
+  });
+
+  let mapAutoPlayed = false;
+  const mapObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !mapAutoPlayed) {
+        mapAutoPlayed = true;
+        const years = [2026, 2030, 2040, 2050];
+        let i = 0;
+        setYear(years[i]);
+        const interval = setInterval(() => {
+          i++;
+          if (i >= years.length) { clearInterval(interval); return; }
+          setYear(years[i]);
+        }, 1500);
+      }
+    });
+  }, { threshold: 0.4 });
+
+  mapObserver.observe(document.querySelector('.map-stage'));
+  setYear(2026);
+
+  document.getElementById('restartBtn').addEventListener('click', () => {
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  });
+
+  document.addEventListener('keydown', (e) => {
+    const scrollY = window.scrollY;
+    let currentIdx = 0;
+    chapters.forEach((c, i) => { if (c.offsetTop <= scrollY + 100) currentIdx = i; });
+
+    if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') {
+      e.preventDefault();
+      const next = chapters[Math.min(currentIdx + 1, chapters.length - 1)];
+      next.scrollIntoView({ behavior: 'smooth' });
+    } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+      e.preventDefault();
+      const prev = chapters[Math.max(currentIdx - 1, 0)];
+      prev.scrollIntoView({ behavior: 'smooth' });
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
+    }
+  });
+})();
+</script>
+
+</body>
+</html>

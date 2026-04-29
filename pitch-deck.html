@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Global Food Hub — Malmö 2050</title>
+<style>
+  :root {
+    --green: #2d5a3d;
+    --green-light: #4a8a5e;
+    --earth: #c97b4f;
+    --cream: #f5efe1;
+    --ink: #1f2419;
+    --accent: #e8b04f;
+    --muted: #6b7a64;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    background: #2a2a2a;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  .deck {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 0;
+    gap: 40px;
+  }
+
+  .slide {
+    width: 1280px;
+    height: 720px;
+    background: var(--cream);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    page-break-after: always;
+    display: grid;
+  }
+
+  .slide-number {
+    position: absolute;
+    bottom: 24px;
+    right: 32px;
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    z-index: 10;
+  }
+
+  .nabc-tag {
+    position: absolute;
+    top: 28px;
+    right: 36px;
+    font-size: 12px;
+    color: var(--earth);
+    letter-spacing: 4px;
+    font-weight: 700;
+    z-index: 10;
+  }
+
+  .brand-tag {
+    position: absolute;
+    top: 28px;
+    left: 36px;
+    font-size: 12px;
+    color: var(--green);
+    letter-spacing: 4px;
+    font-weight: 700;
+    z-index: 10;
+  }
+
+  /* ============ SLIDE 1: NEED ============ */
+  .slide-1 {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .s1-left {
+    background: linear-gradient(135deg, #3a2418 0%, #5c3624 100%);
+    color: var(--cream);
+    padding: 80px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+  }
+
+  .s1-left::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 20% 30%, rgba(255,180,100,0.08), transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(255,100,80,0.08), transparent 40%);
+    pointer-events: none;
+  }
+
+  .s1-quote-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--accent);
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+
+  .s1-quote {
+    font-size: 22px;
+    line-height: 1.5;
+    font-style: italic;
+    font-family: Georgia, serif;
+    margin-bottom: 24px;
+    border-left: 3px solid var(--accent);
+    padding-left: 24px;
+  }
+
+  .s1-attribution {
+    font-size: 13px;
+    color: rgba(245, 239, 225, 0.7);
+    letter-spacing: 1px;
+  }
+
+  .s1-right {
+    padding: 80px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: var(--cream);
+  }
+
+  .s1-headline {
+    font-size: 44px;
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--green);
+    margin-bottom: 32px;
+    letter-spacing: -1px;
+  }
+
+  .s1-headline em {
+    color: var(--earth);
+    font-style: normal;
+  }
+
+  .s1-stats {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .s1-stat {
+    border-left: 4px solid var(--earth);
+    padding: 8px 16px;
+  }
+
+  .s1-stat-num {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1;
+  }
+
+  .s1-stat-label {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 4px;
+    line-height: 1.3;
+  }
+
+  .s1-punch {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--green);
+    border-top: 2px solid var(--green);
+    padding-top: 20px;
+    margin-top: 16px;
+    line-height: 1.3;
+  }
+
+  .s1-punch em {
+    color: var(--earth);
+    font-style: normal;
+  }
+
+  /* ============ SLIDE 2: APPROACH ============ */
+  .slide-2 {
+    grid-template-columns: 1.3fr 1fr;
+    background: var(--cream);
+  }
+
+  .s2-left {
+    padding: 70px 50px 60px 60px;
+    position: relative;
+  }
+
+  .s2-title {
+    font-size: 38px;
+    font-weight: 800;
+    color: var(--green);
+    line-height: 1.05;
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+  }
+
+  .s2-subtitle {
+    font-size: 14px;
+    color: var(--earth);
+    letter-spacing: 2px;
+    margin-bottom: 28px;
+    font-weight: 600;
+  }
+
+  .building {
+    border: 2.5px solid var(--ink);
+    border-radius: 4px;
+    background: white;
+    position: relative;
+    height: 460px;
+    box-shadow: 6px 6px 0 var(--green);
+  }
+
+  .floor {
+    border-bottom: 1.5px dashed var(--muted);
+    padding: 10px 16px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .floor:last-child { border-bottom: none; }
+
+  .floor-icon {
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .floor-label {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  .floor-content {
+    font-size: 13px;
+    color: var(--ink);
+    margin-top: 2px;
+    line-height: 1.3;
+  }
+
+  .floor-text {
+    flex-grow: 1;
+  }
+
+  .floor-rooftop {
+    background: linear-gradient(180deg, #ffd97a 0%, #f5efe1 100%);
+    height: 60px;
+  }
+
+  .floor-top {
+    background: rgba(232, 176, 79, 0.15);
+    height: 75px;
+  }
+
+  .floor-mid {
+    background: rgba(74, 138, 94, 0.15);
+    height: 85px;
+  }
+
+  .floor-ground {
+    background: rgba(201, 123, 79, 0.18);
+    height: 90px;
+  }
+
+  .floor-base {
+    background: rgba(45, 90, 61, 0.12);
+    height: 60px;
+  }
+
+  .building-side-tag {
+    position: absolute;
+    right: -8px;
+    top: 50%;
+    transform: translateY(-50%) rotate(90deg);
+    background: var(--green);
+    color: var(--cream);
+    padding: 4px 14px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    transform-origin: right center;
+  }
+
+  .s2-right {
+    background: var(--green);
+    color: var(--cream);
+    padding: 70px 45px 60px 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .s2-flow-title {
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: var(--accent);
+    margin-bottom: 24px;
+    font-weight: 700;
+  }
+
+  .flow-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 30px;
+  }
+
+  .flow-step {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .flow-num {
+    background: var(--accent);
+    color: var(--ink);
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+
+  .flow-text {
+    font-size: 13.5px;
+    line-height: 1.4;
+    padding-top: 3px;
+  }
+
+  .flow-text b {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .s2-network-box {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 18px;
+    border-radius: 4px;
+  }
+
+  .s2-network-title {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .s2-network-text {
+    font-size: 14px;
+    line-height: 1.4;
+    font-weight: 600;
+  }
+
+  /* ============ SLIDE 3: BENEFIT + COMPETITION ============ */
+  .slide-3 {
+    grid-template-rows: auto 1fr auto;
+    grid-template-columns: 1fr;
+    background: var(--cream);
+    padding: 60px 60px 60px 60px;
+    gap: 24px;
+  }
+
+  .s3-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 2px solid var(--green);
+    padding-bottom: 16px;
+  }
+
+  .s3-title {
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--green);
+    line-height: 1;
+    letter-spacing: -1px;
+  }
+
+  .s3-subtitle {
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: var(--earth);
+    font-weight: 700;
+  }
+
+  .s3-body {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 32px;
+  }
+
+  .benefits-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    align-content: start;
+  }
+
+  .benefit-card {
+    background: white;
+    border-left: 4px solid var(--green-light);
+    padding: 14px 16px;
+    box-shadow: 2px 2px 0 rgba(45, 90, 61, 0.15);
+  }
+
+  .benefit-card.earth { border-left-color: var(--earth); }
+  .benefit-card.gold { border-left-color: var(--accent); }
+  .benefit-card.deep { border-left-color: var(--green); }
+
+  .benefit-icon {
+    font-size: 22px;
+    margin-bottom: 6px;
+  }
+
+  .benefit-who {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .benefit-text {
+    font-size: 13px;
+    line-height: 1.35;
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .competition-col {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 22px 24px;
+    border-radius: 4px;
+  }
+
+  .comp-title {
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+
+  .comp-intro {
+    font-size: 13px;
+    line-height: 1.4;
+    color: rgba(245, 239, 225, 0.85);
+    margin-bottom: 16px;
+  }
+
+  .comp-table {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+
+  .comp-col-title {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+
+  .comp-list {
+    list-style: none;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .comp-list li {
+    padding: 3px 0;
+    color: rgba(245, 239, 225, 0.9);
+  }
+
+  .comp-list.others li {
+    text-decoration: line-through;
+    color: rgba(245, 239, 225, 0.5);
+  }
+
+  .comp-edge {
+    background: var(--earth);
+    color: white;
+    padding: 12px 14px;
+    font-size: 12px;
+    line-height: 1.4;
+    font-weight: 600;
+    border-radius: 3px;
+  }
+
+  .comp-edge b { color: var(--accent); }
+
+  .s3-footer {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 24px;
+    align-items: stretch;
+  }
+
+  .timeline {
+    background: white;
+    padding: 18px 22px;
+    border: 2px solid var(--green);
+    position: relative;
+  }
+
+  .timeline-title {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--green);
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .timeline-track {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    position: relative;
+    padding: 0 8px;
+  }
+
+  .timeline-track::before {
+    content: '';
+    position: absolute;
+    top: 12px;
+    left: 8%;
+    right: 8%;
+    height: 2px;
+    background: var(--green-light);
+    z-index: 0;
+  }
+
+  .timeline-point {
+    position: relative;
+    text-align: center;
+    z-index: 1;
+  }
+
+  .timeline-dot {
+    width: 24px;
+    height: 24px;
+    background: var(--accent);
+    border: 3px solid var(--green);
+    border-radius: 50%;
+    margin: 0 auto 8px;
+  }
+
+  .timeline-year {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--green);
+  }
+
+  .timeline-label {
+    font-size: 10.5px;
+    color: var(--muted);
+    margin-top: 2px;
+    line-height: 1.2;
+  }
+
+  .closer {
+    background: var(--green);
+    color: var(--cream);
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    border-radius: 3px;
+  }
+
+  .closer-line {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 6px;
+  }
+
+  .closer-tagline {
+    font-size: 13px;
+    color: var(--accent);
+    font-style: italic;
+    font-family: Georgia, serif;
+  }
+
+  /* Print styles */
+  @media print {
+    body { background: white; }
+    .deck { padding: 0; gap: 0; }
+    .slide { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<div class="deck">
+
+  <!-- ============ SLIDE 1: NEED ============ -->
+  <div class="slide slide-1">
+    <span class="brand-tag">GLOBAL FOOD HUB · MALMÖ 2050</span>
+    <span class="nabc-tag">N · NEED</span>
+
+    <div class="s1-left">
+      <div class="s1-quote-label">FROM THE 2035 SCENARIO</div>
+      <div class="s1-quote">
+        "I have to try and do something, save something before it's all gone.
+        There's no future here, not in Malmö, not like this.
+        Homeland Harvest seems to be the only ones working for real change."
+      </div>
+      <div class="s1-attribution">— Ella, 16, in her goodbye letter to her parents</div>
+    </div>
+
+    <div class="s1-right">
+      <div class="s1-headline">
+        Two crises,<br>one missing<br><em>piece.</em>
+      </div>
+
+      <div class="s1-stats">
+        <div class="s1-stat">
+          <div class="s1-stat-num">4th</div>
+          <div class="s1-stat-label">Most international city in the world — yet newcomers are locked out of work</div>
+        </div>
+        <div class="s1-stat">
+          <div class="s1-stat-num">1.2M kr</div>
+          <div class="s1-stat-label">Price of an allotment — speculation outpacing condos as food anxiety rises</div>
+        </div>
+        <div class="s1-stat">
+          <div class="s1-stat-num">↑ Polls</div>
+          <div class="s1-stat-label">Homeland Harvest rising by promising sovereignty through exclusion</div>
+        </div>
+      </div>
+
+      <div class="s1-punch">
+        Malmö's job crisis <em>is</em> its food crisis.<br>
+        The people locked out of work are the ones whose grandmothers know how to feed it.
+      </div>
+    </div>
+
+    <span class="slide-number">01 / 03</span>
+  </div>
+
+  <!-- ============ SLIDE 2: APPROACH ============ -->
+  <div class="slide slide-2">
+    <span class="brand-tag">GLOBAL FOOD HUB · MALMÖ 2050</span>
+    <span class="nabc-tag">A · APPROACH</span>
+
+    <div class="s2-left">
+      <div class="s2-title">The Global Food Hub</div>
+      <div class="s2-subtitle">ONE BUILDING PER DISTRICT · REPLICABLE · WALKABLE</div>
+
+      <div class="building">
+        <div class="floor floor-rooftop">
+          <span class="floor-icon">☀️</span>
+          <div class="floor-text">
+            <div class="floor-label">Rooftop</div>
+            <div class="floor-content">Solar panels · Rooftop garden · Beehives</div>
+          </div>
+        </div>
+        <div class="floor floor-top">
+          <span class="floor-icon">🧪</span>
+          <div class="floor-text">
+            <div class="floor-label">Food Lab</div>
+            <div class="floor-content">Mushrooms · Fermentation · Vertical farming · Bioreactors</div>
+          </div>
+        </div>
+        <div class="floor floor-mid">
+          <span class="floor-icon">👐</span>
+          <div class="floor-text">
+            <div class="floor-label">People Floor</div>
+            <div class="floor-content">Welcome Apprenticeship · Diaspora mentors · Workshops · Kids zone · Co-working</div>
+          </div>
+        </div>
+        <div class="floor floor-ground">
+          <span class="floor-icon">🍲</span>
+          <div class="floor-text">
+            <div class="floor-label">Ground Floor</div>
+            <div class="floor-content">Shared community kitchen · Market hall · Eating space · Pop-up food trucks</div>
+          </div>
+        </div>
+        <div class="floor floor-base">
+          <span class="floor-icon">💧</span>
+          <div class="floor-text">
+            <div class="floor-label">Self-Sufficient Base</div>
+            <div class="floor-content">Rainwater · Greywater reuse · Composting · Low-energy</div>
+          </div>
+        </div>
+        <div class="building-side-tag">EMPTY BUILDING REBORN</div>
+      </div>
+    </div>
+
+    <div class="s2-right">
+      <div>
+        <div class="s2-flow-title">HOW IT WORKS</div>
+        <div class="flow-steps">
+          <div class="flow-step">
+            <div class="flow-num">1</div>
+            <div class="flow-text"><b>City offers space.</b> An empty building (printing facility, Saab hall, cellar, parking garage) at low/no cost.</div>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num">2</div>
+            <div class="flow-text"><b>Coalition forms.</b> City + Botildenborg + SLU + MAU + Yalla Trappan + diaspora associations.</div>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num">3</div>
+            <div class="flow-text"><b>Welcome Apprenticeship.</b> Newcomers get a 12-month paid rotation. Diaspora mentor. Swedish-by-doing.</div>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num">4</div>
+            <div class="flow-text"><b>B2B contracts</b> with restaurants, schools, hospitals — solving the distribution gap that killed indoor farms.</div>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num">5</div>
+            <div class="flow-text"><b>Locals come</b> for the market, kitchen, food trucks, workshops, kids' programs — the Hub becomes the neighbourhood living room.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="s2-network-box">
+        <div class="s2-network-title">THE NETWORK</div>
+        <div class="s2-network-text">
+          One Hub within 400m of every Malmö resident by 2050. Not one centre — a citywide weave.
+        </div>
+      </div>
+    </div>
+
+    <span class="slide-number">02 / 03</span>
+  </div>
+
+  <!-- ============ SLIDE 3: BENEFIT + COMPETITION ============ -->
+  <div class="slide slide-3">
+    <span class="brand-tag">GLOBAL FOOD HUB · MALMÖ 2050</span>
+    <span class="nabc-tag">B · BENEFIT  ·  C · COMPETITION</span>
+
+    <div class="s3-header">
+      <div class="s3-title">Who wins, and why we're different.</div>
+      <div class="s3-subtitle">PILOT 2026 → NETWORK 2050</div>
+    </div>
+
+    <div class="s3-body">
+      <!-- BENEFITS -->
+      <div class="benefits-col">
+        <div class="benefit-card earth">
+          <div class="benefit-icon">🧕🏽</div>
+          <div class="benefit-who">For Newcomers</div>
+          <div class="benefit-text">A real first paid job in 3 weeks. Mentor, language, equity in the commons.</div>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">👨‍👩‍👧</div>
+          <div class="benefit-who">For Locals</div>
+          <div class="benefit-text">Affordable food, market, kitchen, kids' programs — neighbourhood comes alive.</div>
+        </div>
+        <div class="benefit-card gold">
+          <div class="benefit-icon">🏛️</div>
+          <div class="benefit-who">For The City</div>
+          <div class="benefit-text">Three crises solved at once: jobs, integration, food sovereignty. Empty buildings activated.</div>
+        </div>
+        <div class="benefit-card deep">
+          <div class="benefit-icon">🍳</div>
+          <div class="benefit-who">For Restaurants</div>
+          <div class="benefit-text">Reliable small-batch supply 2 streets away — what they couldn't get before.</div>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">🌱</div>
+          <div class="benefit-who">For Teens (Ella)</div>
+          <div class="benefit-text">A reason to stay. Meaning, work, community — without joining Homeland Harvest.</div>
+        </div>
+        <div class="benefit-card earth">
+          <div class="benefit-icon">🌍</div>
+          <div class="benefit-who">For The Planet</div>
+          <div class="benefit-text">Heritage seeds, low-carbon food miles, self-sufficient buildings, pollinators.</div>
+        </div>
+      </div>
+
+      <!-- COMPETITION -->
+      <div class="competition-col">
+        <div class="comp-title">WHY WE'RE DIFFERENT</div>
+        <div class="comp-intro">
+          Malmö already has brilliant initiatives. None combine all four layers in walkable, replicable buildings.
+        </div>
+
+        <div class="comp-table">
+          <div>
+            <div class="comp-col-title">Existing</div>
+            <ul class="comp-list others">
+              <li>Botildenborg — single site</li>
+              <li>Yalla Trappan — single site</li>
+              <li>SLU farm — outside city</li>
+              <li>Indoor farms — bankrupt</li>
+              <li>Detroit — post-collapse</li>
+            </ul>
+          </div>
+          <div>
+            <div class="comp-col-title">Global Food Hub</div>
+            <ul class="comp-list">
+              <li>Network in every district</li>
+              <li>Paid, not volunteer</li>
+              <li>Inside the neighbourhood</li>
+              <li>Distribution built-in</li>
+              <li>Proactive, not reactive</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="comp-edge">
+          No one combines <b>production + paid integration + community market + research lab</b> in walkable, replicable buildings — with the city as space-provider and the diaspora as knowledge-holders.
+        </div>
+      </div>
+    </div>
+
+    <div class="s3-footer">
+      <div class="timeline">
+        <div class="timeline-title">FROM PILOT TO CITYWIDE NETWORK</div>
+        <div class="timeline-track">
+          <div class="timeline-point">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">2026</div>
+            <div class="timeline-label">Pilot Hub<br>Sofielund</div>
+          </div>
+          <div class="timeline-point">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">2030</div>
+            <div class="timeline-label">5 district<br>Hubs</div>
+          </div>
+          <div class="timeline-point">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">2040</div>
+            <div class="timeline-label">Full network<br>~50 Hubs</div>
+          </div>
+          <div class="timeline-point">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">2050</div>
+            <div class="timeline-label">One Hub per<br>400m radius</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="closer">
+        <div class="closer-line">We don't integrate newcomers.<br>We rely on them.</div>
+        <div class="closer-tagline">"Sovereignty is shared, or it's a siege."</div>
+      </div>
+    </div>
+
+    <span class="slide-number">03 / 03</span>
+  </div>
+
+</div>
+</body>
+</html>

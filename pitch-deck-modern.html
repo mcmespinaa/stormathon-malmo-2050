@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Global Food Hub — Malmö 2050</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,200..900,0..100,0..1;1,9..144,200..900,0..100,0..1&family=JetBrains+Mono:wght@300;400;500;700&family=Inter+Tight:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f0e9dc;
+    --paper-warm: #ebe2d0;
+    --ink: #161412;
+    --ink-soft: #2a2622;
+    --tomato: #d63b2c;
+    --tomato-deep: #a82a1f;
+    --moss: #2f4a2c;
+    --moss-light: #5d7a4a;
+    --gold: #c89456;
+    --rule: #1a1714;
+    --whisper: rgba(22, 20, 18, 0.55);
+    --ghost: rgba(22, 20, 18, 0.18);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    background: #1a1a1a;
+    font-family: 'Inter Tight', sans-serif;
+    color: var(--ink);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* ===== GRAIN OVERLAY (universal) ===== */
+  .grain {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.35;
+    mix-blend-mode: multiply;
+    z-index: 100;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.08 0 0 0 0 0.06 0 0 0 0.7 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  }
+
+  .deck {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 50px 0;
+    gap: 50px;
+  }
+
+  .slide {
+    width: 1280px;
+    height: 720px;
+    background: var(--paper);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.04);
+    page-break-after: always;
+  }
+
+  /* ===== UNIVERSAL EDITORIAL HEADER ===== */
+  .masthead {
+    position: absolute;
+    top: 28px;
+    left: 40px;
+    right: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    z-index: 20;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 14px;
+  }
+
+  .masthead-left {
+    display: flex;
+    align-items: baseline;
+    gap: 18px;
+  }
+
+  .masthead-mark {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-style: italic;
+    font-size: 18px;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .masthead-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.18em;
+    color: var(--whisper);
+    text-transform: uppercase;
+  }
+
+  .masthead-right {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.18em;
+    color: var(--ink);
+    text-transform: uppercase;
+  }
+
+  .slide-num {
+    position: absolute;
+    bottom: 32px;
+    right: 40px;
+    font-family: 'Fraunces', serif;
+    font-weight: 200;
+    font-size: 13px;
+    color: var(--whisper);
+    letter-spacing: 0.05em;
+    z-index: 20;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .slide-num strong {
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  /* ============================================================
+     SLIDE 1 — NEED
+     Editorial cover. Massive serif. Asymmetric grid.
+     ============================================================ */
+  .slide-1 {
+    background:
+      radial-gradient(ellipse 120% 80% at 100% 0%, rgba(214, 59, 44, 0.06), transparent 50%),
+      radial-gradient(ellipse 80% 60% at 0% 100%, rgba(47, 74, 44, 0.08), transparent 50%),
+      var(--paper);
+  }
+
+  .s1-grid {
+    position: absolute;
+    inset: 90px 40px 80px 40px;
+    display: grid;
+    grid-template-columns: 11fr 1fr 8fr;
+    grid-template-rows: auto auto 1fr;
+    gap: 0;
+  }
+
+  .s1-issue {
+    grid-column: 1 / 2;
+    grid-row: 1;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--tomato);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .s1-issue::before {
+    content: '';
+    width: 30px;
+    height: 1px;
+    background: var(--tomato);
+  }
+
+  .s1-headline {
+    grid-column: 1 / 2;
+    grid-row: 2;
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: 152px;
+    line-height: 0.88;
+    letter-spacing: -0.045em;
+    color: var(--ink);
+    font-variation-settings: "opsz" 144, "SOFT" 30, "WONK" 1;
+  }
+
+  .s1-headline .em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--tomato);
+    font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+  }
+
+  .s1-headline .amp {
+    font-family: 'Fraunces', serif;
+    font-weight: 200;
+    font-style: italic;
+    color: var(--moss);
+    font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+  }
+
+  .s1-rule {
+    grid-column: 1 / 4;
+    grid-row: 3;
+    align-self: end;
+    border-top: 1px solid var(--rule);
+    padding-top: 24px;
+    display: grid;
+    grid-template-columns: 11fr 1fr 8fr;
+    gap: 0;
+  }
+
+  .s1-deck {
+    grid-column: 1;
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-style: italic;
+    font-size: 22px;
+    line-height: 1.35;
+    color: var(--ink-soft);
+    max-width: 540px;
+    font-variation-settings: "opsz" 24, "SOFT" 50;
+  }
+
+  .s1-deck .strike {
+    color: var(--tomato);
+    font-style: normal;
+    font-weight: 600;
+  }
+
+  .s1-quote {
+    grid-column: 1 / 2;
+    grid-row: 1 / 3;
+    align-self: start;
+    justify-self: end;
+    width: 100%;
+    max-width: 320px;
+    margin-left: auto;
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .s1-quote-sidebar {
+    position: absolute;
+    right: 40px;
+    top: 90px;
+    width: 320px;
+    padding-left: 24px;
+    border-left: 3px solid var(--tomato);
+  }
+
+  .s1-quote-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    color: var(--tomato);
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+
+  .s1-quote-text {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-style: italic;
+    font-size: 19px;
+    line-height: 1.35;
+    color: var(--ink);
+    letter-spacing: -0.005em;
+    font-variation-settings: "opsz" 24, "SOFT" 80;
+  }
+
+  .s1-quote-attr {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--whisper);
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--ghost);
+    text-transform: uppercase;
+  }
+
+  .s1-stats {
+    position: absolute;
+    bottom: 80px;
+    right: 40px;
+    width: 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .s1-stat {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 16px;
+    align-items: baseline;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--ghost);
+  }
+
+  .s1-stat:last-child { border-bottom: none; padding-bottom: 0; }
+
+  .s1-stat-num {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 38px;
+    line-height: 1;
+    color: var(--moss);
+    font-variant-numeric: tabular-nums;
+    font-variation-settings: "opsz" 48;
+    letter-spacing: -0.02em;
+  }
+
+  .s1-stat-num .small {
+    font-size: 18px;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--whisper);
+  }
+
+  .s1-stat-label {
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 11.5px;
+    line-height: 1.4;
+    color: var(--ink-soft);
+    font-weight: 400;
+  }
+
+  /* Decorative seed/dot scatter */
+  .s1-dots {
+    position: absolute;
+    bottom: 30px;
+    left: 40px;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .s1-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--ink);
+  }
+
+  .s1-dots span {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    color: var(--whisper);
+    margin-left: 12px;
+    text-transform: uppercase;
+  }
+
+  /* ============================================================
+     SLIDE 2 — APPROACH
+     Architectural cross-section. Editorial labels.
+     ============================================================ */
+  .slide-2 {
+    background: var(--paper);
+  }
+
+  .s2-content {
+    position: absolute;
+    inset: 90px 40px 80px 40px;
+    display: grid;
+    grid-template-columns: 7fr 11fr;
+    gap: 50px;
+  }
+
+  .s2-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-right: 20px;
+    border-right: 1px solid var(--rule);
+  }
+
+  .s2-section-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--tomato);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .s2-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: 64px;
+    line-height: 0.92;
+    letter-spacing: -0.035em;
+    color: var(--ink);
+    font-variation-settings: "opsz" 72, "SOFT" 30, "WONK" 1;
+    margin-bottom: 24px;
+  }
+
+  .s2-title .em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--moss);
+  }
+
+  .s2-deck {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-style: italic;
+    font-size: 17px;
+    line-height: 1.4;
+    color: var(--ink-soft);
+    margin-bottom: 32px;
+    font-variation-settings: "opsz" 24, "SOFT" 50;
+  }
+
+  .s2-flow {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .s2-flow-item {
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    gap: 14px;
+    align-items: baseline;
+  }
+
+  .s2-flow-num {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 22px;
+    color: var(--tomato);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    font-variation-settings: "opsz" 24, "WONK" 1;
+  }
+
+  .s2-flow-text {
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--ink-soft);
+    padding-bottom: 12px;
+    border-bottom: 1px dotted var(--ghost);
+  }
+
+  .s2-flow-text strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .s2-flow-item:last-child .s2-flow-text {
+    border-bottom: none;
+  }
+
+  /* The architectural building */
+  .s2-right {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .s2-building-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 14px;
+  }
+
+  .s2-building-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--ink);
+    text-transform: uppercase;
+  }
+
+  .s2-building-meta {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 12px;
+    color: var(--whisper);
+  }
+
+  .s2-building {
+    flex-grow: 1;
+    display: grid;
+    grid-template-columns: 70px 1fr 90px;
+    grid-template-rows: 56px 88px 102px 108px 70px;
+    border: 1.5px solid var(--ink);
+    background: rgba(255, 252, 244, 0.4);
+    position: relative;
+  }
+
+  .floor {
+    grid-column: 2;
+    border-bottom: 1px dashed var(--ink);
+    display: flex;
+    align-items: center;
+    padding: 0 18px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .floor:last-child { border-bottom: none; }
+
+  .floor-bg-rooftop {
+    background: linear-gradient(180deg,
+      rgba(200, 148, 86, 0.25) 0%,
+      rgba(200, 148, 86, 0.05) 100%);
+  }
+
+  .floor-bg-lab {
+    background: rgba(214, 59, 44, 0.05);
+  }
+
+  .floor-bg-people {
+    background: rgba(47, 74, 44, 0.07);
+  }
+
+  .floor-bg-ground {
+    background: rgba(214, 59, 44, 0.09);
+  }
+
+  .floor-bg-base {
+    background: rgba(47, 74, 44, 0.12);
+  }
+
+  .floor-content {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .floor-name {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 16px;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+    font-variation-settings: "opsz" 24, "WONK" 1;
+  }
+
+  .floor-name .em {
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  .floor-desc {
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 11px;
+    color: var(--ink-soft);
+    line-height: 1.3;
+  }
+
+  /* Left column - level numbers */
+  .level-num {
+    grid-column: 1;
+    border-right: 1px dashed var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    color: var(--whisper);
+    text-transform: uppercase;
+    border-bottom: 1px dashed var(--ink);
+  }
+
+  .level-num:last-child { border-bottom: none; }
+
+  .level-num strong {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--ink);
+    margin-bottom: 2px;
+    display: block;
+  }
+
+  .level-num-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+
+  /* Right column - icons */
+  .level-icon {
+    grid-column: 3;
+    border-left: 1px dashed var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px dashed var(--ink);
+    position: relative;
+  }
+
+  .level-icon:last-child { border-bottom: none; }
+
+  .level-icon svg {
+    width: 38px;
+    height: 38px;
+    stroke: var(--ink);
+    stroke-width: 1.2;
+    fill: none;
+  }
+
+  .level-icon svg .accent {
+    stroke: var(--tomato);
+  }
+
+  .level-icon svg .moss {
+    stroke: var(--moss);
+  }
+
+  /* Scale annotation outside building */
+  .s2-scale {
+    position: absolute;
+    bottom: -30px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .s2-scale-text {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    color: var(--whisper);
+    text-transform: uppercase;
+  }
+
+  .s2-network-callout {
+    position: absolute;
+    bottom: 30px;
+    right: 40px;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 14px 20px;
+    max-width: 280px;
+    border-radius: 0;
+  }
+
+  .s2-network-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8.5px;
+    letter-spacing: 0.25em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .s2-network-text {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.3;
+    color: var(--paper);
+    font-variation-settings: "opsz" 18, "SOFT" 50;
+  }
+
+  .s2-network-text strong {
+    font-style: normal;
+    font-weight: 600;
+    color: var(--gold);
+  }
+
+  /* ============================================================
+     SLIDE 3 — BENEFIT × COMPETITION
+     Newspaper-style multi-column. Bold timeline.
+     ============================================================ */
+  .slide-3 {
+    background: var(--paper);
+  }
+
+  .s3-content {
+    position: absolute;
+    inset: 90px 40px 80px 40px;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 26px;
+  }
+
+  .s3-headline-row {
+    display: grid;
+    grid-template-columns: 14fr 6fr;
+    gap: 32px;
+    align-items: end;
+    padding-bottom: 18px;
+    border-bottom: 1.5px solid var(--ink);
+  }
+
+  .s3-headline {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: 60px;
+    line-height: 0.92;
+    letter-spacing: -0.035em;
+    color: var(--ink);
+    font-variation-settings: "opsz" 72, "SOFT" 30, "WONK" 1;
+  }
+
+  .s3-headline .em {
+    font-style: italic;
+    color: var(--tomato);
+    font-weight: 400;
+  }
+
+  .s3-headline .moss {
+    font-style: italic;
+    color: var(--moss);
+    font-weight: 400;
+  }
+
+  .s3-deck {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 15px;
+    line-height: 1.4;
+    color: var(--ink-soft);
+    text-align: right;
+    font-variation-settings: "opsz" 18, "SOFT" 50;
+  }
+
+  /* Body — three columns */
+  .s3-body {
+    display: grid;
+    grid-template-columns: 7fr 7fr 6fr;
+    gap: 32px;
+  }
+
+  .s3-col {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .s3-col-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.3em;
+    color: var(--tomato);
+    text-transform: uppercase;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 16px;
+  }
+
+  /* Benefits (cols 1 + 2) */
+  .benefit {
+    padding: 12px 0;
+    border-bottom: 1px dotted var(--ghost);
+  }
+
+  .benefit:last-child { border-bottom: none; }
+
+  .benefit-row {
+    display: grid;
+    grid-template-columns: 22px 1fr;
+    gap: 12px;
+    align-items: baseline;
+  }
+
+  .benefit-mark {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: 18px;
+    color: var(--tomato);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .benefit-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .benefit-who {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--ink);
+    letter-spacing: -0.005em;
+  }
+
+  .benefit-who .em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--whisper);
+    font-size: 12px;
+  }
+
+  .benefit-text {
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--ink-soft);
+    margin-top: 2px;
+  }
+
+  /* Competition column (col 3) - dark inset */
+  .s3-col-competition {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 18px 20px;
+    margin: -2px 0 0 0;
+    position: relative;
+  }
+
+  .s3-col-competition .s3-col-tag {
+    color: var(--gold);
+    border-bottom-color: rgba(240, 233, 220, 0.2);
+  }
+
+  .comp-pair {
+    display: grid;
+    grid-template-columns: 1fr 14px 1fr;
+    gap: 8px;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px dotted rgba(240, 233, 220, 0.15);
+  }
+
+  .comp-pair:last-of-type { border-bottom: none; }
+
+  .comp-old {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 11.5px;
+    color: rgba(240, 233, 220, 0.45);
+    line-height: 1.2;
+    text-decoration: line-through;
+    text-decoration-color: rgba(214, 59, 44, 0.6);
+  }
+
+  .comp-arrow {
+    font-family: 'Fraunces', serif;
+    font-weight: 200;
+    color: var(--tomato);
+    font-size: 14px;
+    text-align: center;
+    line-height: 1;
+  }
+
+  .comp-new {
+    font-family: 'Inter Tight', sans-serif;
+    font-weight: 500;
+    font-size: 11.5px;
+    color: var(--paper);
+    line-height: 1.25;
+  }
+
+  .comp-edge {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(240, 233, 220, 0.2);
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--gold);
+    font-variation-settings: "opsz" 18, "SOFT" 50;
+  }
+
+  /* Footer — timeline + closer */
+  .s3-footer {
+    display: grid;
+    grid-template-columns: 13fr 7fr;
+    gap: 28px;
+    align-items: stretch;
+  }
+
+  .timeline {
+    border: 1.5px solid var(--ink);
+    padding: 16px 24px 18px 24px;
+    background: rgba(255, 252, 244, 0.5);
+    position: relative;
+  }
+
+  .timeline-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    color: var(--tomato);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .timeline-track {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    position: relative;
+  }
+
+  .timeline-track::before {
+    content: '';
+    position: absolute;
+    top: 7px;
+    left: 8%;
+    right: 8%;
+    height: 1px;
+    background: var(--ink);
+    z-index: 0;
+  }
+
+  .timeline-point {
+    position: relative;
+    text-align: center;
+    z-index: 1;
+  }
+
+  .timeline-dot {
+    width: 14px;
+    height: 14px;
+    background: var(--paper);
+    border: 1.5px solid var(--ink);
+    border-radius: 50%;
+    margin: 0 auto 10px;
+    position: relative;
+  }
+
+  .timeline-dot.live {
+    background: var(--tomato);
+    border-color: var(--tomato);
+    box-shadow: 0 0 0 4px rgba(214, 59, 44, 0.15);
+  }
+
+  .timeline-year {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 22px;
+    color: var(--ink);
+    line-height: 1;
+    letter-spacing: -0.015em;
+    font-variant-numeric: tabular-nums;
+    font-variation-settings: "opsz" 24, "WONK" 1;
+  }
+
+  .timeline-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    color: var(--whisper);
+    margin-top: 4px;
+    text-transform: uppercase;
+    line-height: 1.3;
+  }
+
+  .closer {
+    background: var(--tomato);
+    color: var(--paper);
+    padding: 18px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .closer::before {
+    content: '"';
+    position: absolute;
+    top: -40px;
+    right: 0;
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-style: italic;
+    font-size: 240px;
+    color: rgba(255, 255, 255, 0.1);
+    line-height: 1;
+    font-variation-settings: "opsz" 144;
+  }
+
+  .closer-line {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: 22px;
+    line-height: 1.15;
+    color: var(--paper);
+    letter-spacing: -0.015em;
+    font-variation-settings: "opsz" 36, "SOFT" 80, "WONK" 1;
+    position: relative;
+    z-index: 1;
+  }
+
+  .closer-line .em {
+    font-style: italic;
+    font-weight: 300;
+  }
+
+  .closer-tagline {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    color: rgba(240, 233, 220, 0.85);
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(240, 233, 220, 0.3);
+    text-transform: uppercase;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ===== Print ===== */
+  @media print {
+    body { background: white; }
+    .deck { padding: 0; gap: 0; }
+    .slide { box-shadow: none; }
+  }
+
+  /* ===== Entry animation (CSS only) ===== */
+  @keyframes settle {
+    0% { opacity: 0; transform: translateY(8px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  .slide > * {
+    animation: settle 0.6s ease-out backwards;
+  }
+
+  .slide > *:nth-child(2) { animation-delay: 0.05s; }
+  .slide > *:nth-child(3) { animation-delay: 0.1s; }
+  .slide > *:nth-child(4) { animation-delay: 0.15s; }
+  .slide > *:nth-child(5) { animation-delay: 0.2s; }
+</style>
+</head>
+<body>
+
+<div class="deck">
+
+  <!-- ============================================================
+       SLIDE 1 — NEED
+       ============================================================ -->
+  <div class="slide slide-1">
+    <div class="masthead">
+      <div class="masthead-left">
+        <div class="masthead-mark">Global Food Hub</div>
+        <div class="masthead-meta">Malmö&nbsp;·&nbsp;Vision 2050&nbsp;·&nbsp;Stormathon</div>
+      </div>
+      <div class="masthead-right">N — Need</div>
+    </div>
+
+    <div class="s1-grid">
+      <div class="s1-issue">Issue 01 · The Premise</div>
+
+      <h1 class="s1-headline">
+        Two crises,<br>
+        <span class="amp">one</span> missing<br>
+        <span class="em">piece.</span>
+      </h1>
+
+      <div class="s1-rule">
+        <p class="s1-deck">
+          Malmö's <span class="strike">job crisis</span> is its <span class="strike">food crisis</span>.
+          The people locked out of work are the ones whose grandmothers know how to feed it.
+        </p>
+      </div>
+    </div>
+
+    <aside class="s1-quote-sidebar">
+      <div class="s1-quote-label">Dispatch · Autumn 2035</div>
+      <p class="s1-quote-text">
+        "I have to try and do something, save something before it's all gone. There's no future here, not in Malmö, not like this."
+      </p>
+      <div class="s1-quote-attr">— Ella, 16, in her goodbye letter</div>
+    </aside>
+
+    <div class="s1-stats">
+      <div class="s1-stat">
+        <div class="s1-stat-num">4<span class="small">th</span></div>
+        <div class="s1-stat-label">Most international city in the world — yet newcomers are locked out of work entirely.</div>
+      </div>
+      <div class="s1-stat">
+        <div class="s1-stat-num">1.2<span class="small">m kr</span></div>
+        <div class="s1-stat-label">Price of a single allotment. Food anxiety has outpaced the condo market.</div>
+      </div>
+      <div class="s1-stat">
+        <div class="s1-stat-num">↑<span class="small"> polls</span></div>
+        <div class="s1-stat-label">Homeland Harvest rising by promising sovereignty through exclusion.</div>
+      </div>
+    </div>
+
+    <div class="s1-dots">
+      <span class="s1-dot"></span><span class="s1-dot"></span><span class="s1-dot"></span>
+      <span>Filed from Malmö · 28°N 13°E</span>
+    </div>
+
+    <div class="slide-num"><strong>01</strong> &nbsp;/&nbsp; 03</div>
+    <div class="grain"></div>
+  </div>
+
+  <!-- ============================================================
+       SLIDE 2 — APPROACH
+       ============================================================ -->
+  <div class="slide slide-2">
+    <div class="masthead">
+      <div class="masthead-left">
+        <div class="masthead-mark">Global Food Hub</div>
+        <div class="masthead-meta">Malmö&nbsp;·&nbsp;Vision 2050&nbsp;·&nbsp;Stormathon</div>
+      </div>
+      <div class="masthead-right">A — Approach</div>
+    </div>
+
+    <div class="s2-content">
+      <div class="s2-left">
+        <div>
+          <div class="s2-section-tag">Issue 02 · The Building</div>
+          <h2 class="s2-title">
+            The <span class="em">Hub.</span><br>
+            One per district.
+          </h2>
+          <p class="s2-deck">
+            An empty building reborn — production, work, market, lab, and community in one walkable place.
+          </p>
+        </div>
+
+        <div class="s2-flow">
+          <div class="s2-flow-item">
+            <div class="s2-flow-num">i.</div>
+            <div class="s2-flow-text"><strong>City offers space.</strong> An empty printing facility, Saab hall, cellar or parking garage — at low / no cost.</div>
+          </div>
+          <div class="s2-flow-item">
+            <div class="s2-flow-num">ii.</div>
+            <div class="s2-flow-text"><strong>Coalition forms.</strong> City + Botildenborg + SLU + MAU + Yalla Trappan + diaspora associations.</div>
+          </div>
+          <div class="s2-flow-item">
+            <div class="s2-flow-num">iii.</div>
+            <div class="s2-flow-text"><strong>Welcome Apprenticeship.</strong> Newcomers get a 12-month paid rotation. Diaspora mentor. Swedish-by-doing.</div>
+          </div>
+          <div class="s2-flow-item">
+            <div class="s2-flow-num">iv.</div>
+            <div class="s2-flow-text"><strong>B2B contracts</strong> with restaurants, schools, hospitals — solving the distribution gap that killed indoor farms.</div>
+          </div>
+          <div class="s2-flow-item">
+            <div class="s2-flow-num">v.</div>
+            <div class="s2-flow-text"><strong>Locals come</strong> for the market, kitchen, food trucks, kids' programs. The Hub becomes the neighbourhood living room.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="s2-right">
+        <div class="s2-building-header">
+          <div class="s2-building-title">Cross-section · Pilot Hub, Sofielund</div>
+          <div class="s2-building-meta">scale 1:200</div>
+        </div>
+
+        <div class="s2-building">
+          <!-- ROOFTOP -->
+          <div class="level-num">
+            <div class="level-num-stack">
+              <strong>R</strong>
+              <span>roof</span>
+            </div>
+          </div>
+          <div class="floor floor-bg-rooftop">
+            <div class="floor-content">
+              <div>
+                <div class="floor-name">Solar &amp; <span class="em">honey</span></div>
+                <div class="floor-desc">Photovoltaic array · rooftop garden · beehives</div>
+              </div>
+            </div>
+          </div>
+          <div class="level-icon">
+            <svg viewBox="0 0 40 40">
+              <circle cx="20" cy="20" r="6" class="accent"/>
+              <line x1="20" y1="6" x2="20" y2="10" class="accent"/>
+              <line x1="20" y1="30" x2="20" y2="34" class="accent"/>
+              <line x1="6" y1="20" x2="10" y2="20" class="accent"/>
+              <line x1="30" y1="20" x2="34" y2="20" class="accent"/>
+              <line x1="10" y1="10" x2="13" y2="13" class="accent"/>
+              <line x1="27" y1="27" x2="30" y2="30" class="accent"/>
+              <line x1="30" y1="10" x2="27" y2="13" class="accent"/>
+              <line x1="13" y1="27" x2="10" y2="30" class="accent"/>
+            </svg>
+          </div>
+
+          <!-- LAB -->
+          <div class="level-num">
+            <div class="level-num-stack">
+              <strong>03</strong>
+              <span>lab</span>
+            </div>
+          </div>
+          <div class="floor floor-bg-lab">
+            <div class="floor-content">
+              <div>
+                <div class="floor-name">The <span class="em">Food Lab</span></div>
+                <div class="floor-desc">Mushrooms · fermentation · vertical farming · bioreactors · research</div>
+              </div>
+            </div>
+          </div>
+          <div class="level-icon">
+            <svg viewBox="0 0 40 40">
+              <path d="M14 8 v10 L8 30 a2 2 0 0 0 2 3 h20 a2 2 0 0 0 2-3 L26 18 V8" class="accent"/>
+              <line x1="11" y1="8" x2="29" y2="8" class="accent"/>
+              <circle cx="16" cy="26" r="1.5" fill="currentColor" class="accent"/>
+              <circle cx="22" cy="29" r="1" fill="currentColor" class="accent"/>
+            </svg>
+          </div>
+
+          <!-- PEOPLE -->
+          <div class="level-num">
+            <div class="level-num-stack">
+              <strong>02</strong>
+              <span>people</span>
+            </div>
+          </div>
+          <div class="floor floor-bg-people">
+            <div class="floor-content">
+              <div>
+                <div class="floor-name">The <span class="em">People Floor</span></div>
+                <div class="floor-desc">Welcome Apprenticeship · diaspora mentors · workshops · kids zone · co-working</div>
+              </div>
+            </div>
+          </div>
+          <div class="level-icon">
+            <svg viewBox="0 0 40 40">
+              <circle cx="14" cy="14" r="3.5" class="moss"/>
+              <circle cx="26" cy="14" r="3.5" class="moss"/>
+              <path d="M8 30 a6 6 0 0 1 12 0" class="moss"/>
+              <path d="M20 30 a6 6 0 0 1 12 0" class="moss"/>
+            </svg>
+          </div>
+
+          <!-- GROUND -->
+          <div class="level-num">
+            <div class="level-num-stack">
+              <strong>01</strong>
+              <span>ground</span>
+            </div>
+          </div>
+          <div class="floor floor-bg-ground">
+            <div class="floor-content">
+              <div>
+                <div class="floor-name">Kitchen, market &amp; <span class="em">commons</span></div>
+                <div class="floor-desc">Shared community kitchen · market hall · eating space · pop-up food trucks</div>
+              </div>
+            </div>
+          </div>
+          <div class="level-icon">
+            <svg viewBox="0 0 40 40">
+              <path d="M12 14 a8 8 0 0 1 16 0 v8 H12 z" class="accent"/>
+              <line x1="10" y1="22" x2="30" y2="22" class="accent"/>
+              <path d="M16 22 v8 M24 22 v8" class="accent"/>
+              <circle cx="20" cy="10" r="1.5" fill="currentColor" class="accent"/>
+            </svg>
+          </div>
+
+          <!-- BASE -->
+          <div class="level-num">
+            <div class="level-num-stack">
+              <strong>B</strong>
+              <span>base</span>
+            </div>
+          </div>
+          <div class="floor floor-bg-base">
+            <div class="floor-content">
+              <div>
+                <div class="floor-name">Self-sufficient <span class="em">base</span></div>
+                <div class="floor-desc">Rainwater · greywater · composting · low-energy infrastructure</div>
+              </div>
+            </div>
+          </div>
+          <div class="level-icon">
+            <svg viewBox="0 0 40 40">
+              <path d="M20 8 C 14 18, 12 22, 12 26 a8 8 0 0 0 16 0 c 0 -4 -2 -8 -8 -18 z" class="moss"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="s2-network-callout">
+          <div class="s2-network-eyebrow">The Network</div>
+          <div class="s2-network-text">
+            One Hub within <strong>400m</strong> of every Malmö resident by 2050.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-num"><strong>02</strong> &nbsp;/&nbsp; 03</div>
+    <div class="grain"></div>
+  </div>
+
+  <!-- ============================================================
+       SLIDE 3 — BENEFIT × COMPETITION
+       ============================================================ -->
+  <div class="slide slide-3">
+    <div class="masthead">
+      <div class="masthead-left">
+        <div class="masthead-mark">Global Food Hub</div>
+        <div class="masthead-meta">Malmö&nbsp;·&nbsp;Vision 2050&nbsp;·&nbsp;Stormathon</div>
+      </div>
+      <div class="masthead-right">B — Benefit&nbsp;&nbsp;·&nbsp;&nbsp;C — Competition</div>
+    </div>
+
+    <div class="s3-content">
+
+      <div class="s3-headline-row">
+        <h2 class="s3-headline">
+          Who <span class="em">wins</span>,<br>
+          and why we're <span class="moss">different.</span>
+        </h2>
+        <p class="s3-deck">
+          The pilot starts in 2026.<br>
+          The network finishes the city.
+        </p>
+      </div>
+
+      <div class="s3-body">
+
+        <!-- COL 1 - Benefits A -->
+        <div class="s3-col">
+          <div class="s3-col-tag">Benefit · For people</div>
+
+          <div class="benefit">
+            <div class="benefit-row">
+              <div class="benefit-mark">i.</div>
+              <div class="benefit-content">
+                <div class="benefit-who">Newcomers <span class="em">— Yusra, arrived 11 months ago</span></div>
+                <div class="benefit-text">A real first paid job within three weeks. Diaspora mentor, language by doing, equity in the commons she helps build.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="benefit">
+            <div class="benefit-row">
+              <div class="benefit-mark">ii.</div>
+              <div class="benefit-content">
+                <div class="benefit-who">Locals <span class="em">— Swedish families</span></div>
+                <div class="benefit-text">Affordable food, market, shared kitchen, kids' programs. The neighbourhood comes alive.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="benefit">
+            <div class="benefit-row">
+              <div class="benefit-mark">iii.</div>
+              <div class="benefit-content">
+                <div class="benefit-who">Teens <span class="em">— the next Ella</span></div>
+                <div class="benefit-text">A reason to stay. Meaning, work, community — without joining Homeland Harvest.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- COL 2 - Benefits B -->
+        <div class="s3-col">
+          <div class="s3-col-tag">Benefit · For systems</div>
+
+          <div class="benefit">
+            <div class="benefit-row">
+              <div class="benefit-mark">iv.</div>
+              <div class="benefit-content">
+                <div class="benefit-who">The City <span class="em">— Malmö Stad</span></div>
+                <div class="benefit-text">Three crises solved at once: jobs, integration, food sovereignty. Empty buildings activated at minimal cost.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="benefit">
+            <div class="benefit-row">
+              <div class="benefit-mark">v.</div>
+              <div class="benefit-content">
+                <div class="benefit-who">Restaurants <span class="em">— Möllevången chefs</span></div>
+                <div class="benefit-text">Reliable small-batch supply two streets away. The B2B link they could never get before.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="benefit">
+            <div class="benefit-row">
+              <div class="benefit-mark">vi.</div>
+              <div class="benefit-content">
+                <div class="benefit-who">The Planet <span class="em">— soil, sea, pollinators</span></div>
+                <div class="benefit-text">Heritage seeds, low-carbon food miles, self-sufficient buildings, rooftop apiaries.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- COL 3 - Competition -->
+        <div class="s3-col-competition">
+          <div class="s3-col-tag">Competition · The delta</div>
+
+          <div class="comp-pair">
+            <div class="comp-old">Botildenborg, single site</div>
+            <div class="comp-arrow">→</div>
+            <div class="comp-new">Network in every district</div>
+          </div>
+          <div class="comp-pair">
+            <div class="comp-old">Volunteer or unpaid</div>
+            <div class="comp-arrow">→</div>
+            <div class="comp-new">Paid apprenticeship</div>
+          </div>
+          <div class="comp-pair">
+            <div class="comp-old">SLU farm — outside city</div>
+            <div class="comp-arrow">→</div>
+            <div class="comp-new">Inside the neighbourhood</div>
+          </div>
+          <div class="comp-pair">
+            <div class="comp-old">Indoor farms — bankrupt</div>
+            <div class="comp-arrow">→</div>
+            <div class="comp-new">Distribution built-in</div>
+          </div>
+          <div class="comp-pair">
+            <div class="comp-old">Detroit, post-collapse</div>
+            <div class="comp-arrow">→</div>
+            <div class="comp-new">Proactive, not reactive</div>
+          </div>
+
+          <div class="comp-edge">
+            No one combines production, paid integration, community market &amp; research lab — in walkable, replicable buildings.
+          </div>
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="s3-footer">
+        <div class="timeline">
+          <div class="timeline-tag">From pilot to citywide network</div>
+          <div class="timeline-track">
+            <div class="timeline-point">
+              <div class="timeline-dot live"></div>
+              <div class="timeline-year">2026</div>
+              <div class="timeline-label">Pilot Hub<br>Sofielund</div>
+            </div>
+            <div class="timeline-point">
+              <div class="timeline-dot"></div>
+              <div class="timeline-year">2030</div>
+              <div class="timeline-label">5 district<br>Hubs</div>
+            </div>
+            <div class="timeline-point">
+              <div class="timeline-dot"></div>
+              <div class="timeline-year">2040</div>
+              <div class="timeline-label">~50 Hubs<br>full network</div>
+            </div>
+            <div class="timeline-point">
+              <div class="timeline-dot"></div>
+              <div class="timeline-year">2050</div>
+              <div class="timeline-label">One Hub per<br>400m radius</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="closer">
+          <div class="closer-line">
+            We don't <span class="em">integrate</span><br>newcomers.<br>We <span class="em">rely</span> on them.
+          </div>
+          <div class="closer-tagline">Sovereignty is shared, or it's a siege.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-num"><strong>03</strong> &nbsp;/&nbsp; 03</div>
+    <div class="grain"></div>
+  </div>
+
+</div>
+
+</body>
+</html>
