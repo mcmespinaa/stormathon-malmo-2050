@@ -23,7 +23,6 @@ In 2035, Malmö's food crisis tips. Sixteen-year-old Ella runs away to join Home
 | **[`pitch-deck.html`](pitch-deck.html)** — [live](https://mcmespinaa.github.io/stormathon-malmo-2050/pitch-deck.html) | 3-slide clean NABC pitch deck (alternate version) |
 | **[`NABC.md`](NABC.md)** | Full NABC pitch text (Need · Approach · Benefit · Competition) + 3-min spoken script + Q&A prep + key messages |
 | **[`Vision-Process.md`](Vision-Process.md)** | The design process: HMW → Dator scenarios → CLA → Vision 2050 → Hub design |
-| **[`Scenario.md`](Scenario.md)** | The original 2035 case scenario (Ella's family, the trade crisis, Homeland Harvest) |
 | **[`CONTEXT.md`](CONTEXT.md)** | Vault map-of-content — entry point if you're reading this in Obsidian |
 
 ---
