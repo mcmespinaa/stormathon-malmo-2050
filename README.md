@@ -65,11 +65,10 @@ In 2035, Malmö's food crisis tips. Sixteen-year-old Ella runs away to join Home
 
 Built during the Stormathon hackathon, Malmö, April 2026.
 
-- **Maria Cecilia** — Sustainability, public health, food systems (Philippines / Denmark / Sweden)
+- **Maria Cecilia** — Sustainability, public health, food systems (Big-picture vision + technology)
 - **Christopher** — Engineering consultant
 - **Alban** — CS, innovation, design thinking, business
 - **Elena** — Interaction design, architecture, urban planning (Brazil)
-- **MC** — Big-picture vision + technology
 
 The team itself is a microcosm of Malmö's strategic asset: international, multi-disciplinary, experienced.
 
