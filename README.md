@@ -87,4 +87,4 @@ This is a hackathon vision document, intended to be shared, adapted, and built u
 
 ---
 
-*Published from [`/Users/MC/Obsidian/STORMATHON/`](https://github.com/mcmespinaa/stormathon-malmo-2050) — Obsidian vault → GitHub Pages.*
+*Published from Obsidian to GitHub Pages.*
